@@ -715,6 +715,8 @@ body::after {
   padding: max(1rem, env(safe-area-inset-top)) 1rem 1rem;
 }
 .certificate-viewer-content { position: relative; flex: 1; min-height: 0; overflow: hidden; background: transparent; }
+/* Image-only credentials have no footer to provide home-indicator clearance. */
+.certificate-viewer-content:last-child { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
 .mobile-testimonial-control {
   display: inline-flex;
   flex-shrink: 0;
