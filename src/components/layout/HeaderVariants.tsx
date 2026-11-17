@@ -8,7 +8,7 @@ import { Button } from "@/components/shared";
 import { siteConfig, ctaLink } from "@/config";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 // ============================================
 // VARIANT 1: Floating Center Pill (Current)
@@ -255,9 +255,28 @@ export function HeaderVariant4(): ReactNode {
 // ============================================
 export function HeaderVariant5(): ReactNode {
   const isScrolled = useIsScrolled();
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    const updateHeight = () => {
+      document.documentElement.style.setProperty("--site-header-height", `${header.offsetHeight}px`);
+    };
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(header);
+    updateHeight();
+
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty("--site-header-height");
+    };
+  }, []);
 
   return (
     <header
+      ref={headerRef}
       className={cn(
         "fixed top-0 left-0 right-0 z-[var(--z-header)] transition-all duration-500 animate-[slideDown_0.6s_ease-out]",
         isScrolled ? "py-2" : "py-3"

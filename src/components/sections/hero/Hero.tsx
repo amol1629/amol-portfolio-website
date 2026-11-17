@@ -20,9 +20,9 @@ export function Hero(): ReactNode {
     <section
       id="hero"
       aria-label="Introduction"
-      className="relative min-h-0 md:min-h-screen flex flex-col items-center justify-center overflow-hidden"
+      className="relative min-h-[calc(100dvh-var(--site-header-height,101px))] md:min-h-screen flex flex-col items-center justify-center overflow-hidden"
     >
-      <div className="container-custom relative z-10 pt-10 pb-14 md:py-32">
+      <div className="container-custom relative z-10 py-8 md:py-32">
         <HeroClient content={HERO_CONTENT} />
       </div>
     </section>
