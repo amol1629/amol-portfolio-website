@@ -317,7 +317,7 @@ function ProjectsContentComponent(): ReactNode {
   }, []);
 
   return (
-    <SectionWrapper className="pt-24 pb-20">
+    <SectionWrapper className="page-top-spacing pt-24 pb-20">
       <div className="text-center mb-10">
         <motion.span
           initial={{ opacity: 0, y: 10 }}

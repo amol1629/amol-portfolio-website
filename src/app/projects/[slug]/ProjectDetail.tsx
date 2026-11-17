@@ -106,7 +106,7 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactNode {
       <motion.div initial="hidden" animate="visible" variants={variants}>
 
         {/* Hero Section - Full Width */}
-        <motion.section variants={childVariants} className="relative pt-24 pb-16">
+        <motion.section variants={childVariants} className="relative page-top-spacing pt-24 pb-16">
           {/* Background gradient for hero */}
           <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/5 via-purple-500/5 to-transparent pointer-events-none" />
 

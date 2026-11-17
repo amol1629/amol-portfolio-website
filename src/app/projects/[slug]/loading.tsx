@@ -1,6 +1,6 @@
 export default function Loading(): React.ReactNode {
   return (
-    <div className="min-h-dvh pt-24">
+    <div className="min-h-dvh page-top-spacing pt-24">
       <div className="container-custom">
         <div className="max-w-4xl mx-auto">
           {/* Breadcrumb skeleton */}

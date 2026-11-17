@@ -67,7 +67,7 @@ export function BlogPostDetail({ post }: BlogPostDetailProps): ReactNode {
   };
 
   return (
-    <SectionWrapper className="pt-24">
+    <SectionWrapper className="page-top-spacing pt-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}

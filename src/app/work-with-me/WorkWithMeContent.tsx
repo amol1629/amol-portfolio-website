@@ -99,7 +99,7 @@ export function WorkWithMeContent(): ReactNode {
 
 function HeroSection(): ReactNode {
   return (
-    <SectionWrapper className="pt-24 pb-12">
+    <SectionWrapper className="page-top-spacing pt-24 pb-12">
       <div className="max-w-3xl mx-auto text-center">
         {/* Pulsing green dot badge */}
         <Badge variant="success" className="mb-6">

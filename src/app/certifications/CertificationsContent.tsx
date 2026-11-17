@@ -177,7 +177,7 @@ export function CertificationsContent(): ReactNode {
   }, [activeProvider]);
 
   return (
-    <SectionWrapper className="pt-24 pb-20">
+    <SectionWrapper className="page-top-spacing pt-24 pb-20">
       <Breadcrumbs items={[{ label: "Certifications" }]} className="mb-8" />
       <SectionHeading
         label="Certifications"

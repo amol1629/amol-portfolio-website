@@ -16,7 +16,7 @@ export default function Error({ error, reset }: ErrorProps): React.ReactNode {
   }, [error]);
 
   return (
-    <div className="min-h-dvh flex items-center justify-center px-4 pt-24">
+    <div className="min-h-dvh flex items-center justify-center px-4 page-top-spacing pt-24">
       <div className="text-center">
         <p className="mobile-type-caption text-sm font-mono text-[rgb(var(--color-error))] mb-4">
           Error

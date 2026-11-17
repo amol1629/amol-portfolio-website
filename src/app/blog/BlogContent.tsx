@@ -47,7 +47,7 @@ export function BlogContent(): ReactNode {
   }, [activeFilter, searchQuery]);
 
   return (
-    <SectionWrapper className="pt-24">
+    <SectionWrapper className="page-top-spacing pt-24">
       <SectionHeading
         label="Blog"
         title="Technical articles"

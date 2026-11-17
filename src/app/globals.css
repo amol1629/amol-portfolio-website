@@ -680,3 +680,10 @@ body::after {
   .mobile-type-body { letter-spacing: normal; }
   input, textarea, select { font-size: var(--mobile-type-body-size); line-height: var(--mobile-type-body-leading); }
 }
+
+/* Inner pages already start below the fixed header; keep their mobile lead-in compact. */
+@media (max-width: 767px) {
+  .page-top-spacing {
+    padding-top: 1.5rem;
+  }
+}
