@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { useReducedMotion } from "@/hooks";
+import { useHoverEffects } from "@/hooks/useHoverEffects";
 import type { ReactNode } from "react";
 
 interface TiltCardProps {
@@ -30,10 +30,10 @@ export function TiltCard({
   });
   const [glarePosition, setGlarePosition] = useState({ x: 50, y: 50 });
   const [isHovering, setIsHovering] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
+  const enableHover = useHoverEffects();
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || !ref.current) return;
+    if (!enableHover || !ref.current) return;
 
     const rect = ref.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -57,7 +57,7 @@ export function TiltCard({
   };
 
   const handleMouseEnter = () => {
-    setIsHovering(true);
+    if (enableHover) setIsHovering(true);
   };
 
   const handleMouseLeave = () => {
@@ -78,15 +78,15 @@ export function TiltCard({
       <motion.div
         className="relative w-full h-full"
         animate={{
-          rotateX: transform.rotateX,
-          rotateY: transform.rotateY,
-          scale: transform.scale,
+          rotateX: enableHover ? transform.rotateX : 0,
+          rotateY: enableHover ? transform.rotateY : 0,
+          scale: enableHover ? transform.scale : 1,
         }}
         transition={{ type: "spring", stiffness: 300, damping: 20 }}
         style={{ transformStyle: "flat" }}
       >
         {children}
-        {glareEnabled && isHovering && !prefersReducedMotion && (
+        {glareEnabled && isHovering && enableHover && (
           <div
             className="absolute inset-0 pointer-events-none overflow-hidden"
             style={{ borderRadius: "inherit" }}

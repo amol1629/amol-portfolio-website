@@ -178,8 +178,10 @@ body::after {
   transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-.image-zoom:hover img {
-  transform: scale(1.05);
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .image-zoom:hover img {
+    transform: scale(1.05);
+  }
 }
 
 /* ============================================
@@ -501,11 +503,13 @@ body::after {
     box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-.premium-card:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 20px 40px -15px rgba(0, 0, 0, 0.3),
-    0 0 60px -20px rgb(var(--color-accent-cyan) / 0.15);
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .premium-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 20px 40px -15px rgba(0, 0, 0, 0.3),
+      0 0 60px -20px rgb(var(--color-accent-cyan) / 0.15);
+  }
 }
 
 /* Text reveal animation */

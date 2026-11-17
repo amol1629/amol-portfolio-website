@@ -155,7 +155,7 @@ function TrustCardComponent({ card, variants }: TrustCardProps): ReactNode {
         {/* Icon + Title */}
         <div className="flex items-center gap-3 mb-4">
           <div
-            className="w-10 h-10 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
+            className="w-10 h-10 rounded-xl flex items-center justify-center transition-transform duration-300 md:group-hover:scale-110"
             style={{ background: colors.bg }}
           >
             <Icon icon={card.icon} className="w-5 h-5" style={{ color: colors.text }} />

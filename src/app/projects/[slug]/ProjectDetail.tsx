@@ -210,7 +210,7 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactNode {
                   alt={project.imageAlt || project.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover transition-transform duration-500 md:group-hover:scale-105"
                   priority
                   loading="eager"
                 />
@@ -443,7 +443,7 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactNode {
                       alt={screenshot.alt}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover transition-transform duration-500 md:group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
                       <ZoomIn className="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity" />

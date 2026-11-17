@@ -34,7 +34,7 @@ function ServicesClientComponent({ services }: ServicesClientProps): ReactNode {
       >
         <LiquidGlassCard className="h-full">
           <div
-            className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110"
+            className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 md:group-hover:scale-110"
             style={{ background: colors.bg }}
           >
             <Icon className="w-6 h-6" style={{ color: colors.text }} aria-hidden="true" />

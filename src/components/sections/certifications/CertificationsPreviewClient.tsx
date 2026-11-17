@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Icon } from "@iconify/react";
+import { useHoverEffects } from "@/hooks/useHoverEffects";
 import { useReducedMotion } from "@/hooks";
 import { Button } from "@/components/shared";
 import type { ProviderWithCount } from "./certifications.data";
@@ -46,11 +47,13 @@ const ProviderBadge = memo(function ProviderBadge({
   info,
   variants,
 }: ProviderBadgeProps): ReactNode {
+  const enableHover = useHoverEffects();
+
   return (
     <Link href={`/certifications?provider=${provider}`} prefetch>
       <motion.div
         variants={variants}
-        whileHover={{ scale: 1.08, y: -8 }}
+        whileHover={enableHover ? { scale: 1.08, y: -8 } : { scale: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 400, damping: 20 }}
         className="group cursor-pointer"
       >
@@ -90,13 +93,13 @@ const ProviderBadge = memo(function ProviderBadge({
                 alt={info.name}
                 width={40}
                 height={40}
-                className="relative w-8 h-8 md:w-10 md:h-10 transition-all duration-300 group-hover:scale-110 object-contain"
+                className="relative w-8 h-8 md:w-10 md:h-10 transition-all duration-300 md:group-hover:scale-110 object-contain"
                 style={{ filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.3))" }}
               />
             ) : (
               <Icon
                 icon={info.icon}
-                className="relative w-8 h-8 md:w-10 md:h-10 transition-all duration-300 group-hover:scale-110"
+                className="relative w-8 h-8 md:w-10 md:h-10 transition-all duration-300 md:group-hover:scale-110"
                 style={{
                   color: info.color,
                   filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.3))",
@@ -129,7 +132,7 @@ const ProviderBadge = memo(function ProviderBadge({
 
             <div className="absolute inset-0 rounded-2xl overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <div
-                className="absolute -inset-full rotate-12 translate-x-full group-hover:translate-x-[-200%] transition-transform duration-700"
+                className="absolute -inset-full rotate-12 translate-x-full md:group-hover:translate-x-[-200%] transition-transform duration-700"
                 style={{
                   background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)",
                   width: "50%",

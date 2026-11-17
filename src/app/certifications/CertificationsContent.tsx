@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
+import { useHoverEffects } from "@/hooks/useHoverEffects";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 // Motion used only for modal animations
@@ -335,7 +336,7 @@ function CertCard({ cert, onClick }: CertCardProps): ReactNode {
       >
         {/* Icon */}
         <div
-          className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110"
+          className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 md:group-hover:scale-110"
           style={{ background: colors.bg }}
         >
           {logo ? (
@@ -426,6 +427,7 @@ interface CertModalProps {
 }
 
 function CertModal({ cert, onClose }: CertModalProps): ReactNode {
+  const enableHover = useHoverEffects();
   const info = providerInfo[cert.provider];
   const color = info?.color ?? "#06b6d4";
   const bgColor = info?.bgColor ?? "rgba(6, 182, 212, 0.15)";
@@ -536,7 +538,7 @@ function CertModal({ cert, onClose }: CertModalProps): ReactNode {
               <motion.div
                 className="w-16 h-16 rounded-xl flex items-center justify-center shrink-0"
                 style={{ background: bgColor }}
-                whileHover={{ scale: 1.05, rotate: 5 }}
+                whileHover={enableHover ? { scale: 1.05, rotate: 5 } : { scale: 1, rotate: 0 }}
               >
                 {logo ? (
                   <Image src={logo} alt={info?.name ?? ""} width={32} height={32} className="w-8 h-8 object-contain" />

@@ -108,7 +108,7 @@ const TestimonialCard = memo(function TestimonialCard({ testimonial, isMasonry =
 
         <div className="flex items-center gap-4 relative z-10 mt-auto">
           <div
-            className="relative w-12 h-12 rounded-full overflow-hidden transition-transform duration-300 group-hover:scale-105"
+            className="relative w-12 h-12 rounded-full overflow-hidden transition-transform duration-300 md:group-hover:scale-105"
             style={{
               background: colors.bg,
               boxShadow: `0 0 0 2px ${colors.border}`,
