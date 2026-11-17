@@ -2,14 +2,11 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
-import dynamic from "next/dynamic";
-import { ExternalLink, FileText, Minus, Plus, RotateCcw, X } from "lucide-react";
+import { FileText, Minus, Plus, RotateCcw, X } from "lucide-react";
 import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
 import { useReducedMotion } from "@/hooks";
 import { buttonBaseClasses, buttonVariantClasses } from "@/components/shared/Button";
 import type { Certification } from "@/types";
-
-const CertificatePdf = dynamic(() => import("./CertificatePdf").then(module => module.CertificatePdf), { ssr: false, loading: () => <p role="status" className="p-6 mobile-type-label">Loading PDF viewer…</p> });
 
 interface MobileCertificateViewerProps {
   cert: Certification;
@@ -20,7 +17,6 @@ interface MobileCertificateViewerProps {
 export function MobileCertificateViewer({ cert, onClose, onRestoreFocus }: MobileCertificateViewerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  const [view, setView] = useState<"image" | "pdf">(cert.badgeImage ? "image" : "pdf");
   const [scale, setScale] = useState(1);
   const [imageError, setImageError] = useState(false);
   const prefersReducedMotion = useReducedMotion();
@@ -63,15 +59,8 @@ export function MobileCertificateViewer({ cert, onClose, onRestoreFocus }: Mobil
         <button type="button" className={`${buttonBaseClasses} ${buttonVariantClasses.outline} certificate-viewer-icon`} aria-label="Close certificate" onClick={onClose}><X className="size-5" /></button>
       </header>
 
-      {cert.badgeImage && cert.pdfUrl && (
-        <div className="flex gap-2 px-4 pb-3" role="group" aria-label="Certificate format">
-          <button type="button" className={`${buttonBaseClasses} ${buttonVariantClasses.ghost} certificate-format-button`} aria-pressed={view === "image"} onClick={() => setView("image")}>Image</button>
-          <button type="button" className={`${buttonBaseClasses} ${buttonVariantClasses.ghost} certificate-format-button`} aria-pressed={view === "pdf"} onClick={() => setView("pdf")}>PDF</button>
-        </div>
-      )}
-
       <div className="certificate-viewer-content">
-        {view === "image" && cert.badgeImage ? (
+        {cert.badgeImage ? (
           imageError ? <div className="p-6 text-center"><p className="mobile-type-body">The preview could not load.</p><a href={cert.badgeImage} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-cyan-300 underline">Open original image<span className="sr-only"> (new tab)</span></a></div> :
           <TransformWrapper minScale={1} maxScale={4} centerOnInit onTransform={(_, state) => setScale(state.scale)}
             doubleClick={{ mode: "toggle", step: 1, animationTime: duration }}
@@ -94,15 +83,12 @@ export function MobileCertificateViewer({ cert, onClose, onRestoreFocus }: Mobil
               </div>
             )}
           </TransformWrapper>
-        ) : cert.pdfUrl ? (
-          <CertificatePdf url={cert.pdfUrl} title={cert.name} />
-        ) : <p className="mobile-type-body p-6">Use the verification link to view this credential.</p>}
+        ) : <p className="mobile-type-body p-6">No image preview is available for this certificate.</p>}
       </div>
 
-      <footer className="certificate-viewer-actions">
+      {cert.pdfUrl && <footer className="certificate-viewer-actions">
         {cert.pdfUrl && <a className={`${buttonBaseClasses} ${buttonVariantClasses.outline} certificate-viewer-action`} href={cert.pdfUrl} target="_blank" rel="noopener noreferrer"><FileText className="size-4" />Open PDF<span className="sr-only"> (new tab)</span></a>}
-        {cert.verificationUrl && <a className={`${buttonBaseClasses} ${buttonVariantClasses.primary} certificate-viewer-action`} href={cert.verificationUrl} target="_blank" rel="noopener noreferrer"><ExternalLink className="size-4" />Verify credential<span className="sr-only"> (new tab)</span></a>}
-      </footer>
+      </footer>}
     </dialog>
   );
 }
