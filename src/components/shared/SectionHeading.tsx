@@ -46,7 +46,7 @@ export function SectionHeading({
   };
 
   const content = (
-    <div className={cn("max-w-2xl mb-12", alignClasses[align], className)}>
+    <div className={cn("max-w-2xl mb-8 md:mb-12", alignClasses[align], className)}>
       {label && (
         <p className="text-sm font-mono text-[rgb(var(--color-accent-cyan))] mb-3 uppercase tracking-wider">
           {label}

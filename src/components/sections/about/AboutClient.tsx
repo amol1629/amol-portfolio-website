@@ -137,7 +137,7 @@ function AboutClientComponent({ data }: AboutClientProps): ReactNode {
         whileInView="visible"
         viewport={{ once: true, margin: "-50px" }}
         variants={variants}
-        className="grid md:grid-cols-2 gap-12 items-center mb-20"
+        className="grid md:grid-cols-2 gap-8 md:gap-12 items-center mb-10 md:mb-20"
       >
         <motion.div variants={childVariants}>
           <div className="max-w-[200px] sm:max-w-[280px] md:max-w-[448px] mx-auto aspect-square overflow-hidden rounded-full md:aspect-auto md:overflow-visible md:rounded-none">

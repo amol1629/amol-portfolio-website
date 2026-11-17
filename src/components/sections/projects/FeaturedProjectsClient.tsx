@@ -123,7 +123,7 @@ function FeaturedProjectsClientComponent({
   return (
     <>
       {/* Enterprise Projects */}
-      <div className="mb-16">
+      <div className="mb-10 md:mb-16">
         <div className="flex items-center gap-3 mb-8">
           <div className="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center">
             <Building2 className="w-5 h-5 text-cyan-400" />
@@ -252,7 +252,7 @@ const EnterpriseTwoColumnCard = memo(function EnterpriseTwoColumnCard({
       <LiquidGlassCard padding="none" className="overflow-hidden">
         <div className="grid md:grid-cols-12 gap-0">
           {/* Left Column: Metrics */}
-          <div className="order-2 md:order-1 md:col-span-4 p-6 md:p-8 border-t md:border-t-0 md:border-r border-white/5 flex flex-col justify-center">
+          <div className="hidden md:flex md:order-1 md:col-span-4 p-6 md:p-8 md:border-r border-white/5 flex-col justify-center">
             <div className="space-y-4">
               {project.metrics.slice(0, 4).map((metric, idx) => (
                 <div key={metric.label} className="group/metric">

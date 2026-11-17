@@ -102,7 +102,7 @@
 
   /* Section spacing */
   --section-padding-y: var(--space-24);
-  --section-padding-y-mobile: var(--space-16);
+  --section-padding-y-mobile: var(--space-8);
   --section-gap: var(--space-16);
 
   /* Container */
