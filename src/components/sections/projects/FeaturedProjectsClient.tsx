@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Building2, Code2, LayoutGrid, List, TrendingUp } from "lucide-react";
 import { Icon } from "@iconify/react";
-import { useReducedMotion } from "@/hooks";
+import { useReducedMotion, useMediaQuery } from "@/hooks";
 import { Button, LiquidGlassCard, glassAccentColors, ResponsiveShowMore, Tooltip } from "@/components/shared";
 import { TECH_ICONS, CATEGORY_ACCENTS } from "./projects.data";
 import type { Project } from "@/types";
@@ -116,6 +116,8 @@ function FeaturedProjectsClientComponent({
 }: FeaturedProjectsClientProps): ReactNode {
   const prefersReducedMotion = useReducedMotion();
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const isTabletOrDesktop = useMediaQuery("(min-width: 768px)");
+  const showGrid = !isTabletOrDesktop || viewMode === "grid";
   const variants = prefersReducedMotion ? {} : containerVariants;
 
   return (
@@ -165,7 +167,7 @@ function FeaturedProjectsClientComponent({
             </div>
           </div>
 
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-white/5 border border-white/10">
+          <div className="hidden md:flex items-center gap-1 p-1 rounded-lg bg-white/5 border border-white/10">
             <Tooltip content="Grid view" position="top">
               <button
                 type="button"
@@ -203,11 +205,11 @@ function FeaturedProjectsClientComponent({
         >
           <ResponsiveShowMore
             initialCount={3}
-            className={viewMode === "grid" ? "grid md:grid-cols-2 lg:grid-cols-3 gap-6" : "flex flex-col gap-4"}
+            className={showGrid ? "grid md:grid-cols-2 lg:grid-cols-3 gap-6" : "flex flex-col gap-4"}
           >
             {personalProjects.map((project, index) => (
               <StaggeredReveal key={project.id} index={index} prefersReducedMotion={prefersReducedMotion}>
-                {viewMode === "grid" ? (
+                {showGrid ? (
                   <PersonalProjectCard project={project} />
                 ) : (
                   <PersonalProjectListItem project={project} />
@@ -250,7 +252,7 @@ const EnterpriseTwoColumnCard = memo(function EnterpriseTwoColumnCard({
       <LiquidGlassCard padding="none" className="overflow-hidden">
         <div className="grid md:grid-cols-12 gap-0">
           {/* Left Column: Metrics */}
-          <div className="md:col-span-4 p-6 md:p-8 border-b md:border-b-0 md:border-r border-white/5 flex flex-col justify-center">
+          <div className="order-2 md:order-1 md:col-span-4 p-6 md:p-8 border-t md:border-t-0 md:border-r border-white/5 flex flex-col justify-center">
             <div className="space-y-4">
               {project.metrics.slice(0, 4).map((metric, idx) => (
                 <div key={metric.label} className="group/metric">
@@ -278,7 +280,7 @@ const EnterpriseTwoColumnCard = memo(function EnterpriseTwoColumnCard({
           </div>
 
           {/* Right Column: Content */}
-          <div className="md:col-span-8 p-6 md:p-8 flex flex-col">
+          <div className="order-1 md:order-2 md:col-span-8 p-6 md:p-8 flex flex-col">
             <div className="flex flex-wrap items-center gap-3 mb-4">
               {project.client && (
                 <span

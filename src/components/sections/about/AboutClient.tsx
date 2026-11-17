@@ -140,14 +140,14 @@ function AboutClientComponent({ data }: AboutClientProps): ReactNode {
         className="grid md:grid-cols-2 gap-12 items-center mb-20"
       >
         <motion.div variants={childVariants}>
-          <div className="max-w-[200px] sm:max-w-[280px] md:max-w-[448px] mx-auto">
+          <div className="max-w-[200px] sm:max-w-[280px] md:max-w-[448px] mx-auto aspect-square overflow-hidden rounded-full md:aspect-auto md:overflow-visible md:rounded-none">
             <Image
               src={data.profileImage}
               alt={data.name}
               width={448}
               height={448}
               sizes="(max-width: 640px) 200px, (max-width: 768px) 280px, 448px"
-              className="rounded-2xl object-cover w-full h-auto"
+              className="rounded-full md:rounded-2xl object-cover w-full h-full md:h-auto"
               priority
             />
           </div>

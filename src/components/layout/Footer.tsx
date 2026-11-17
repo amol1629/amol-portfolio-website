@@ -46,9 +46,9 @@ export function Footer({ className }: FooterProps): ReactNode {
       />
 
       <div className="container-custom py-12 md:py-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-4 md:gap-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-8">
           {/* Brand */}
-          <div className="md:col-span-2">
+          <div className="col-span-2">
             <Link
               href="/"
               className="inline-block text-3xl md:text-4xl font-normal hover:opacity-80 transition-opacity"
