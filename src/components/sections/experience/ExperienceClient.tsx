@@ -117,7 +117,7 @@ const ExperienceCard = memo(function ExperienceCard({ experience, index }: Exper
         className={experience.current ? "shadow-[0_0_20px_rgba(6,182,212,0.15)] border-cyan-500/30" : ""}
       >
         <div className="flex flex-wrap items-center gap-3 mb-3">
-          <h3 className="text-lg font-bold">{experience.role}</h3>
+          <h3 className="mobile-type-title text-lg font-bold">{experience.role}</h3>
           {experience.current && <Badge variant="accent">Current</Badge>}
           {!experience.isEducation && (
             <span className="px-2.5 py-1 text-xs rounded-full bg-emerald-500/20 text-gray-300 font-medium">
@@ -172,13 +172,13 @@ const ExperienceCard = memo(function ExperienceCard({ experience, index }: Exper
           </div>
         )}
 
-        <p className="text-[rgb(var(--color-fg-secondary))] mb-4">{experience.description}</p>
+        <p className="mobile-type-body text-[rgb(var(--color-fg-secondary))] mb-4">{experience.description}</p>
 
         <div className="hidden xl:block">
           {experience.highlights.length > 0 && (
             <ul className="space-y-2 mb-4">
               {experience.highlights.map((highlight) => (
-                <li key={highlight} className="flex items-start gap-2 text-sm text-[rgb(var(--color-fg-secondary))]">
+                <li key={highlight} className="mobile-type-body flex items-start gap-2 text-sm text-[rgb(var(--color-fg-secondary))]">
                   <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style={{ background: colors.text }} />
                   {highlight}
                 </li>
@@ -215,7 +215,7 @@ const ExperienceCard = memo(function ExperienceCard({ experience, index }: Exper
                     {experience.highlights.map((highlight) => (
                       <li
                         key={highlight}
-                        className="flex items-start gap-2 text-sm text-[rgb(var(--color-fg-secondary))]"
+                        className="mobile-type-body flex items-start gap-2 text-sm text-[rgb(var(--color-fg-secondary))]"
                       >
                         <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style={{ background: colors.text }} />
                         {highlight}
@@ -243,7 +243,7 @@ const ExperienceCard = memo(function ExperienceCard({ experience, index }: Exper
           {hasExpandableContent && !experience.isEducation && (
             <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className="flex items-center gap-1.5 text-sm font-medium transition-colors mt-2"
+              className="mobile-type-label flex items-center gap-1.5 text-sm font-medium transition-colors mt-2"
               style={{ color: colors.text }}
             >
               <span>{isExpanded ? "Show Less" : "Show More"}</span>

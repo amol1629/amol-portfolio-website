@@ -62,6 +62,22 @@
   --text-6xl: 3.75rem;     /* 60px */
   --text-7xl: 4.5rem;      /* 72px */
 
+  /* Mobile typography roles (rem values follow browser/user font preferences). */
+  --mobile-type-display-size: 2.25rem; /* 36px */
+  --mobile-type-display-leading: 2.5rem;
+  --mobile-type-page-size: 2rem; /* 32px */
+  --mobile-type-page-leading: 2.5rem;
+  --mobile-type-heading-size: 1.75rem; /* 28px */
+  --mobile-type-heading-leading: 2.25rem;
+  --mobile-type-title-size: 1.25rem; /* 20px */
+  --mobile-type-title-leading: 1.75rem;
+  --mobile-type-body-size: 1rem; /* 16px */
+  --mobile-type-body-leading: 1.5rem;
+  --mobile-type-label-size: 0.875rem; /* 14px */
+  --mobile-type-label-leading: 1.25rem;
+  --mobile-type-caption-size: 0.75rem; /* 12px */
+  --mobile-type-caption-leading: 1rem;
+
   /* Font weights */
   --font-normal: 400;
   --font-medium: 500;

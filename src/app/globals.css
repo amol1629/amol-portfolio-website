@@ -641,3 +641,38 @@ body::after {
 .hero-gradient-text--animated {
   background-size: 100% 100%;
 }
+
+/* Mobile type roles: keep desktop styles and browser text resizing intact. */
+@media (max-width: 767px) {
+  .mobile-type-display {
+    font-size: var(--mobile-type-display-size);
+    line-height: var(--mobile-type-display-leading);
+  }
+  .mobile-type-page {
+    font-size: var(--mobile-type-page-size);
+    line-height: var(--mobile-type-page-leading);
+  }
+  .mobile-type-heading {
+    font-size: var(--mobile-type-heading-size);
+    line-height: var(--mobile-type-heading-leading);
+  }
+  .mobile-type-title {
+    font-size: var(--mobile-type-title-size);
+    line-height: var(--mobile-type-title-leading);
+  }
+  .mobile-type-body {
+    font-size: var(--mobile-type-body-size);
+    line-height: var(--mobile-type-body-leading);
+  }
+  .mobile-type-label {
+    font-size: var(--mobile-type-label-size);
+    line-height: var(--mobile-type-label-leading);
+  }
+  .mobile-type-caption {
+    font-size: var(--mobile-type-caption-size);
+    line-height: var(--mobile-type-caption-leading);
+  }
+  .mobile-type-display, .mobile-type-page, .mobile-type-heading { letter-spacing: -0.02em; }
+  .mobile-type-body { letter-spacing: normal; }
+  input, textarea, select { font-size: var(--mobile-type-body-size); line-height: var(--mobile-type-body-leading); }
+}

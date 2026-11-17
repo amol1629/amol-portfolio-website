@@ -137,19 +137,19 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactNode {
               </div>
 
               {/* Title */}
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 leading-tight">
+              <h1 className="mobile-type-page text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 leading-tight">
                 {project.title}
               </h1>
 
               {/* Hook Statement */}
               {project.hook && (
-                <p className="text-2xl md:text-3xl italic text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 mb-6 font-light">
+                <p className="mobile-type-body text-2xl md:text-3xl italic text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 mb-6 font-light">
                   &ldquo;{project.hook}&rdquo;
                 </p>
               )}
 
               {/* Summary */}
-              <p className="text-xl md:text-2xl text-[rgb(var(--color-fg-secondary))] leading-relaxed mb-8">
+              <p className="mobile-type-body text-xl md:text-2xl text-[rgb(var(--color-fg-secondary))] leading-relaxed mb-8">
                 {project.summary}
               </p>
 
@@ -236,14 +236,14 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactNode {
                         <AlertCircle className="w-7 h-7 text-red-400" />
                       </div>
                       <div>
-                        <h2 className="text-2xl md:text-3xl font-bold">The Challenge</h2>
-                        <p className="text-[rgb(var(--color-fg-tertiary))]">What we were up against</p>
+                        <h2 className="mobile-type-heading text-2xl md:text-3xl font-bold">The Challenge</h2>
+                        <p className="mobile-type-body text-[rgb(var(--color-fg-tertiary))]">What we were up against</p>
                       </div>
                     </div>
                     <LiquidGlassCard padding="lg">
                       <ul className="space-y-4">
                         {hasCaseStudy.challenge.map((item, idx) => (
-                          <li key={idx} className="flex items-start gap-4 text-lg text-[rgb(var(--color-fg-secondary))]">
+                          <li key={idx} className="mobile-type-body flex items-start gap-4 text-lg text-[rgb(var(--color-fg-secondary))]">
                             <span className="w-2 h-2 rounded-full bg-red-400 mt-3 shrink-0" />
                             {item}
                           </li>
@@ -268,14 +268,14 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactNode {
                         <Lightbulb className="w-7 h-7 text-cyan-400" />
                       </div>
                       <div>
-                        <h2 className="text-2xl md:text-3xl font-bold">The Solution</h2>
-                        <p className="text-[rgb(var(--color-fg-tertiary))]">How we approached it</p>
+                        <h2 className="mobile-type-heading text-2xl md:text-3xl font-bold">The Solution</h2>
+                        <p className="mobile-type-body text-[rgb(var(--color-fg-tertiary))]">How we approached it</p>
                       </div>
                     </div>
                     <LiquidGlassCard padding="lg">
                       <ul className="space-y-4">
                         {hasCaseStudy.solution.map((item, idx) => (
-                          <li key={idx} className="flex items-start gap-4 text-lg text-[rgb(var(--color-fg-secondary))]">
+                          <li key={idx} className="mobile-type-body flex items-start gap-4 text-lg text-[rgb(var(--color-fg-secondary))]">
                             <span className="w-2 h-2 rounded-full bg-cyan-400 mt-3 shrink-0" />
                             {item}
                           </li>
@@ -300,14 +300,14 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactNode {
                         <TrendingUp className="w-7 h-7 text-emerald-400" />
                       </div>
                       <div>
-                        <h2 className="text-2xl md:text-3xl font-bold">The Results</h2>
-                        <p className="text-[rgb(var(--color-fg-tertiary))]">What we achieved</p>
+                        <h2 className="mobile-type-heading text-2xl md:text-3xl font-bold">The Results</h2>
+                        <p className="mobile-type-body text-[rgb(var(--color-fg-tertiary))]">What we achieved</p>
                       </div>
                     </div>
                     <LiquidGlassCard padding="lg" className="bg-gradient-to-br from-emerald-500/5 to-transparent">
                       <ul className="space-y-4">
                         {hasCaseStudy.results.map((item, idx) => (
-                          <li key={idx} className="flex items-start gap-4 text-lg text-[rgb(var(--color-fg-secondary))]">
+                          <li key={idx} className="mobile-type-body flex items-start gap-4 text-lg text-[rgb(var(--color-fg-secondary))]">
                             <CheckCircle2 className="w-5 h-5 text-emerald-400 mt-1 shrink-0" />
                             {item}
                           </li>
@@ -331,8 +331,8 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactNode {
                     <CheckCircle2 className="w-7 h-7 text-cyan-400" />
                   </div>
                   <div>
-                    <h2 className="text-2xl md:text-3xl font-bold">Key Features</h2>
-                    <p className="text-[rgb(var(--color-fg-tertiary))]">What makes this project stand out</p>
+                    <h2 className="mobile-type-heading text-2xl md:text-3xl font-bold">Key Features</h2>
+                    <p className="mobile-type-body text-[rgb(var(--color-fg-tertiary))]">What makes this project stand out</p>
                   </div>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -342,7 +342,7 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactNode {
                         <span className="w-6 h-6 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 text-sm font-bold shrink-0">
                           {idx + 1}
                         </span>
-                        <p className="text-[rgb(var(--color-fg-secondary))]">{feature}</p>
+                        <p className="mobile-type-body text-[rgb(var(--color-fg-secondary))]">{feature}</p>
                       </div>
                     </LiquidGlassCard>
                   ))}
@@ -362,14 +362,14 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactNode {
                     <Lightbulb className="w-7 h-7 text-amber-400" />
                   </div>
                   <div>
-                    <h2 className="text-2xl md:text-3xl font-bold">Lessons Learned</h2>
-                    <p className="text-[rgb(var(--color-fg-tertiary))]">Key takeaways and insights</p>
+                    <h2 className="mobile-type-heading text-2xl md:text-3xl font-bold">Lessons Learned</h2>
+                    <p className="mobile-type-body text-[rgb(var(--color-fg-tertiary))]">Key takeaways and insights</p>
                   </div>
                 </div>
                 <LiquidGlassCard padding="lg" className="bg-gradient-to-br from-amber-500/5 to-transparent">
                   <ul className="space-y-4">
                     {hasCaseStudy.lessonsLearned.map((lesson, idx) => (
-                      <li key={idx} className="flex items-start gap-4 text-lg text-[rgb(var(--color-fg-secondary))]">
+                      <li key={idx} className="mobile-type-body flex items-start gap-4 text-lg text-[rgb(var(--color-fg-secondary))]">
                         <Lightbulb className="w-5 h-5 text-amber-400 mt-1 shrink-0" />
                         {lesson}
                       </li>
@@ -385,7 +385,7 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactNode {
         <motion.section variants={childVariants} className="py-16 border-t border-white/5">
           <div className="container-custom">
             <div className="max-w-4xl mx-auto">
-              <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">Tech Stack</h2>
+              <h2 className="mobile-type-heading text-2xl md:text-3xl font-bold mb-8 text-center">Tech Stack</h2>
               <div className="flex flex-wrap justify-center gap-4">
                 {project.techStack.map((tech) => {
                   const iconName = getTechIcon(tech);
@@ -430,7 +430,7 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactNode {
         {project.type !== "enterprise" && hasCaseStudy?.screenshots && hasCaseStudy.screenshots.length > 0 && (
           <motion.section variants={childVariants} className="py-16 border-t border-white/5">
             <div className="container-custom">
-              <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">Screenshots</h2>
+              <h2 className="mobile-type-heading text-2xl md:text-3xl font-bold mb-8 text-center">Screenshots</h2>
               <div className="grid md:grid-cols-2 gap-6">
                 {hasCaseStudy.screenshots.map((screenshot, idx) => (
                   <div
@@ -475,8 +475,8 @@ export function ProjectDetail({ project }: ProjectDetailProps): ReactNode {
           <div className="container-custom">
             <div className="max-w-2xl mx-auto text-center">
               <LiquidGlassCard padding="lg">
-                <h3 className="text-3xl font-bold mb-4">Want similar results?</h3>
-                <p className="text-lg text-[rgb(var(--color-fg-secondary))] mb-8">
+                <h3 className="mobile-type-title text-3xl font-bold mb-4">Want similar results?</h3>
+                <p className="mobile-type-body text-lg text-[rgb(var(--color-fg-secondary))] mb-8">
                   Let&apos;s discuss how I can help your project succeed.
                 </p>
                 <Button href="/work-with-me" size="lg">

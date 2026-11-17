@@ -74,7 +74,7 @@ export function BlogContent(): ReactNode {
             <button
               key={option.value}
               onClick={() => setActiveFilter(option.value)}
-              className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
+              className={`mobile-type-label px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
                 activeFilter === option.value
                   ? "bg-[rgb(var(--color-accent-cyan))] text-[rgb(var(--color-fg-inverted))]"
                   : "bg-[rgb(var(--color-bg-tertiary))] text-[rgb(var(--color-fg-secondary))] hover:bg-[rgb(var(--color-bg-elevated))]"
@@ -116,11 +116,11 @@ export function BlogContent(): ReactNode {
                         {post.featured && <Badge variant="accent">Featured</Badge>}
                       </div>
 
-                      <h2 className="text-xl font-bold mb-2 group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors">
+                      <h2 className="mobile-type-heading text-xl font-bold mb-2 group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors">
                         {post.title}
                       </h2>
 
-                      <p className="text-[rgb(var(--color-fg-secondary))] mb-4">
+                      <p className="mobile-type-body text-[rgb(var(--color-fg-secondary))] mb-4">
                         {post.excerpt}
                       </p>
 

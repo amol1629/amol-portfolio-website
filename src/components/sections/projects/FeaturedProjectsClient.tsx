@@ -86,7 +86,7 @@ const TechStackIcons = memo(function TechStackIcons({
                 <Icon icon={iconName} className={`${iconSize} text-[rgb(var(--color-fg-secondary))]`} />
               ) : (
                 <span
-                  className={`${iconSize} flex items-center justify-center text-[10px] font-mono text-[rgb(var(--color-fg-tertiary))]`}
+                  className={`mobile-type-caption ${iconSize} flex items-center justify-center text-[10px] font-mono text-[rgb(var(--color-fg-tertiary))]`}
                 >
                   {tech.slice(0, 2)}
                 </span>
@@ -100,7 +100,7 @@ const TechStackIcons = memo(function TechStackIcons({
           <div
             className={`${containerSize} rounded-full bg-white/5 border border-white/10 flex items-center justify-center`}
           >
-            <span className="text-[10px] font-medium text-[rgb(var(--color-fg-tertiary))]">
+            <span className="mobile-type-caption text-[10px] font-medium text-[rgb(var(--color-fg-tertiary))]">
               +{techStack.length - limit}
             </span>
           </div>
@@ -129,8 +129,8 @@ function FeaturedProjectsClientComponent({
             <Building2 className="w-5 h-5 text-cyan-400" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-white">Enterprise Projects</h3>
-            <p className="text-sm text-[rgb(var(--color-fg-tertiary))]">
+            <h3 className="mobile-type-title text-lg font-semibold text-white">Enterprise Projects</h3>
+            <p className="mobile-type-body text-sm text-[rgb(var(--color-fg-tertiary))]">
               Client work with measurable business impact
             </p>
           </div>
@@ -160,8 +160,8 @@ function FeaturedProjectsClientComponent({
               <Code2 className="w-5 h-5 text-purple-400" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-white">Personal Projects</h3>
-              <p className="text-sm text-[rgb(var(--color-fg-tertiary))]">
+              <h3 className="mobile-type-title text-lg font-semibold text-white">Personal Projects</h3>
+              <p className="mobile-type-body text-sm text-[rgb(var(--color-fg-tertiary))]">
                 Side projects and technical experiments
               </p>
             </div>
@@ -293,11 +293,11 @@ const EnterpriseTwoColumnCard = memo(function EnterpriseTwoColumnCard({
               )}
             </div>
 
-            <h3 className="text-xl md:text-2xl font-bold mb-3 text-white group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors">
+            <h3 className="mobile-type-title text-xl md:text-2xl font-bold mb-3 text-white group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors">
               {project.title}
             </h3>
 
-            <p className="text-[rgb(var(--color-fg-secondary))] mb-6 leading-relaxed line-clamp-3">
+            <p className="mobile-type-body text-[rgb(var(--color-fg-secondary))] mb-6 leading-relaxed line-clamp-3">
               {project.summary}
             </p>
 
@@ -346,7 +346,7 @@ const PersonalProjectListItem = memo(function PersonalProjectListItem({
           <div className="flex-1 p-5 md:p-6 flex flex-col justify-center">
             <div className="flex items-center gap-3 mb-3">
               <span
-                className="px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider rounded-full"
+                className="mobile-type-caption px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider rounded-full"
                 style={{ background: colors.bg, color: colors.text }}
               >
                 {project.category}
@@ -354,12 +354,12 @@ const PersonalProjectListItem = memo(function PersonalProjectListItem({
             </div>
 
             <Link href={`/projects/${project.slug}`}>
-              <h4 className="text-lg md:text-xl font-semibold text-white group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors mb-2">
+              <h4 className="mobile-type-title text-lg md:text-xl font-semibold text-white group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors mb-2">
                 {project.title}
               </h4>
             </Link>
 
-            <p className="text-sm text-[rgb(var(--color-fg-secondary))] line-clamp-2 mb-4">
+            <p className="mobile-type-body text-sm text-[rgb(var(--color-fg-secondary))] line-clamp-2 mb-4">
               {project.summary}
             </p>
 
@@ -420,19 +420,19 @@ const PersonalProjectCard = memo(function PersonalProjectCard({ project }: Proje
 
         <div className="flex-1 flex flex-col">
           <span
-            className="self-start px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider rounded-full mb-3"
+            className="mobile-type-caption self-start px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider rounded-full mb-3"
             style={{ background: colors.bg, color: colors.text }}
           >
             {project.category}
           </span>
 
           <Link href={`/projects/${project.slug}`}>
-            <h4 className="text-lg font-semibold mb-2 text-white group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors">
+            <h4 className="mobile-type-title text-lg font-semibold mb-2 text-white group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors">
               {project.title}
             </h4>
           </Link>
 
-          <p className="text-sm text-[rgb(var(--color-fg-secondary))] mb-4 line-clamp-2 flex-1">
+          <p className="mobile-type-body text-sm text-[rgb(var(--color-fg-secondary))] mb-4 line-clamp-2 flex-1">
             {project.summary}
           </p>
 

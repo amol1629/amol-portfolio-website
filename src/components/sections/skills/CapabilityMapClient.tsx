@@ -61,10 +61,10 @@ const CapabilityCard = memo(function CapabilityCard({ capability, isExpanded, on
         />
       </div>
 
-      <h3 className="text-lg font-bold mb-2 text-[rgb(var(--color-fg-primary))]">
+      <h3 className="mobile-type-title text-lg font-bold mb-2 text-[rgb(var(--color-fg-primary))]">
         {capability.title}
       </h3>
-      <p className="text-sm text-[rgb(var(--color-fg-secondary))] mb-4 line-clamp-2">
+      <p className="mobile-type-body text-sm text-[rgb(var(--color-fg-secondary))] mb-4 line-clamp-2">
         {capability.description}
       </p>
 
@@ -88,7 +88,7 @@ const CapabilityCard = memo(function CapabilityCard({ capability, isExpanded, on
           >
             <div className="pt-6 mt-6 border-t border-white/5">
               <div className="mb-4">
-                <h4 className="text-xs uppercase tracking-wider text-[rgb(var(--color-fg-tertiary))] mb-3">
+                <h4 className="mobile-type-label text-xs uppercase tracking-wider text-[rgb(var(--color-fg-tertiary))] mb-3">
                   Technologies
                 </h4>
                 <div className="flex flex-wrap gap-3">
@@ -130,7 +130,7 @@ const CapabilityCard = memo(function CapabilityCard({ capability, isExpanded, on
               </div>
 
               <div>
-                <h4 className="text-xs uppercase tracking-wider text-[rgb(var(--color-fg-tertiary))] mb-2">
+                <h4 className="mobile-type-label text-xs uppercase tracking-wider text-[rgb(var(--color-fg-tertiary))] mb-2">
                   See it in action
                 </h4>
                 <div className="space-y-2">

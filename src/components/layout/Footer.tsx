@@ -58,7 +58,7 @@ export function Footer({ className }: FooterProps): ReactNode {
                 {siteConfig.name}
               </span>
             </Link>
-            <p className="mt-3 text-[rgb(var(--color-fg-secondary))] max-w-sm">
+            <p className="mobile-type-body mt-3 text-[rgb(var(--color-fg-secondary))] max-w-sm">
               {siteConfig.title}. Helping organizations build exceptional
               digital experiences.
             </p>
@@ -95,7 +95,7 @@ export function Footer({ className }: FooterProps): ReactNode {
 
           {/* Navigation */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider mb-4 text-[rgb(var(--color-fg-primary))]">
+            <h3 className="mobile-type-label text-sm font-semibold uppercase tracking-wider mb-4 text-[rgb(var(--color-fg-primary))]">
               Navigation
             </h3>
             <ul className="space-y-3">
@@ -114,7 +114,7 @@ export function Footer({ className }: FooterProps): ReactNode {
 
           {/* Resources */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider mb-4 text-[rgb(var(--color-fg-primary))]">
+            <h3 className="mobile-type-label text-sm font-semibold uppercase tracking-wider mb-4 text-[rgb(var(--color-fg-primary))]">
               Resources
             </h3>
             <ul className="space-y-3">
@@ -140,7 +140,7 @@ export function Footer({ className }: FooterProps): ReactNode {
 
         {/* Bottom bar */}
         <div className="mt-12 pt-8 border-t border-white/10 text-center text-sm text-[rgb(var(--color-fg-tertiary))]">
-          <p>&copy; {currentYear} {siteConfig.name}. All rights reserved.</p>
+          <p className="mobile-type-body">&copy; {currentYear} {siteConfig.name}. All rights reserved.</p>
         </div>
       </div>
     </footer>

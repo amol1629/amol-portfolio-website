@@ -15,13 +15,13 @@ export default function Error({ error, reset }: ErrorProps): React.ReactNode {
   return (
     <div className="min-h-dvh flex items-center justify-center px-4">
       <div className="text-center">
-        <p className="text-sm font-mono text-[rgb(var(--color-error))] mb-4">
+        <p className="mobile-type-caption text-sm font-mono text-[rgb(var(--color-error))] mb-4">
           Error
         </p>
-        <h1 className="text-4xl font-bold tracking-tight mb-4 text-balance">
+        <h1 className="mobile-type-page text-4xl font-bold tracking-tight mb-4 text-balance">
           Something went wrong
         </h1>
-        <p className="text-[rgb(var(--color-fg-secondary))] mb-8 max-w-md">
+        <p className="mobile-type-body text-[rgb(var(--color-fg-secondary))] mb-8 max-w-md">
           An unexpected error occurred. Please try again.
         </p>
         <button

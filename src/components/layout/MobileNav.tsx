@@ -205,12 +205,12 @@ function MobileNavOverlay({ onClose }: MobileNavOverlayProps): ReactNode {
             </div>
             <div>
               <h2
-                className="text-2xl font-normal bg-gradient-to-r from-cyan-300 via-purple-300 to-pink-300 bg-clip-text text-transparent"
+                className="mobile-type-heading text-2xl font-normal bg-gradient-to-r from-cyan-300 via-purple-300 to-pink-300 bg-clip-text text-transparent"
                 style={{ fontFamily: "var(--font-signature), cursive" }}
               >
                 {siteConfig.name}
               </h2>
-              <p className="text-xs text-white/50 mt-0.5">  Senior Frontend Engineer & UI Architect
+              <p className="mobile-type-caption text-xs text-white/50 mt-0.5">  Senior Frontend Engineer & UI Architect
 </p>
             </div>
           </div>
@@ -235,7 +235,7 @@ function MobileNavOverlay({ onClose }: MobileNavOverlayProps): ReactNode {
                     href={finalHref}
                     onClick={onClose}
                     className={cn(
-                      "group flex items-center gap-3 px-4 py-2 rounded-xl border transition-all duration-200",
+                      "mobile-type-body group flex items-center gap-3 px-4 py-2 rounded-xl border transition-all duration-200",
                       isActive
                         ? "text-white border-cyan-500/30"
                         : "text-white/80 hover:text-white border-transparent hover:border-white/10"
@@ -299,7 +299,7 @@ function MobileNavOverlay({ onClose }: MobileNavOverlayProps): ReactNode {
           </div>
 
           {/* Mini Footer */}
-          <p className="text-center text-[10px] text-white/30">
+          <p className="mobile-type-caption text-center text-[10px] text-white/30">
             © {new Date().getFullYear()} {siteConfig.name}
           </p>
         </div>

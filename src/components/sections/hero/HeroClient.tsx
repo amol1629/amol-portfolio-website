@@ -30,7 +30,7 @@ function HeroClientComponent({ content }: HeroClientProps): ReactNode {
 
   return (
     <div className="text-center">
-      <h1 className="text-[clamp(2.5rem,8vw,5rem)] font-bold leading-[1.05] tracking-tight mb-6">
+      <h1 className="mobile-type-display text-[clamp(2.5rem,8vw,5rem)] font-bold leading-[1.05] tracking-tight mb-6">
         <span
           className={`block text-[rgb(var(--color-fg-primary))] ${baseClasses}`}
           style={prefersReducedMotion ? {} : { animationDelay: "0.1s" }}
@@ -46,7 +46,7 @@ function HeroClientComponent({ content }: HeroClientProps): ReactNode {
       </h1>
 
       <p
-        className={`text-lg md:text-xl text-[rgb(var(--color-fg-secondary))] max-w-2xl mx-auto mb-10 leading-relaxed ${baseClasses}`}
+        className={`mobile-type-body text-lg md:text-xl text-[rgb(var(--color-fg-secondary))] max-w-2xl mx-auto mb-10 leading-relaxed ${baseClasses}`}
         style={prefersReducedMotion ? {} : { animationDelay: "0.3s" }}
       >
         {description}
@@ -65,7 +65,7 @@ function HeroClientComponent({ content }: HeroClientProps): ReactNode {
       </div>
 
       <p
-        className={`text-sm text-[rgb(var(--color-fg-tertiary))] uppercase tracking-widest ${baseClasses}`}
+        className={`mobile-type-caption text-sm text-[rgb(var(--color-fg-tertiary))] uppercase tracking-widest ${baseClasses}`}
         style={prefersReducedMotion ? {} : { animationDelay: "0.5s" }}
       >
         {trustLine}

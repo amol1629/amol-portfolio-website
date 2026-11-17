@@ -102,7 +102,7 @@ const TestimonialCard = memo(function TestimonialCard({ testimonial, isMasonry =
           </div>
         </div>
 
-        <p className={`text-[rgb(var(--color-fg-secondary))] leading-relaxed mb-6 relative z-10 ${isMasonry ? "line-clamp-4" : ""}`}>
+        <p className={`mobile-type-body text-[rgb(var(--color-fg-secondary))] leading-relaxed mb-6 relative z-10 ${isMasonry ? "line-clamp-4" : ""}`}>
           {testimonial.content}
         </p>
 

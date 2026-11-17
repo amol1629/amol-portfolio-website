@@ -219,7 +219,7 @@ function ImpactClientComponent({ beforeAfterMetrics, industryBreakdown }: Impact
         className="max-w-lg mx-auto"
       >
         <LiquidGlassCard>
-          <h3 className="text-lg font-bold mb-6 text-[rgb(var(--color-fg-primary))]">
+          <h3 className="mobile-type-title text-lg font-bold mb-6 text-[rgb(var(--color-fg-primary))]">
             Industries Served
           </h3>
           <div className="flex items-center gap-8">

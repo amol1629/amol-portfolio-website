@@ -194,7 +194,7 @@ export function CertificationsContent(): ReactNode {
       >
         <button
           onClick={() => setActiveProvider("all")}
-          className={`px-4 py-2 text-sm font-medium rounded-lg transition-all ${activeProvider === "all"
+          className={`mobile-type-label px-4 py-2 text-sm font-medium rounded-lg transition-all ${activeProvider === "all"
               ? "bg-[rgb(var(--color-accent-cyan))] text-black"
               : "bg-white/10 text-white/70 hover:bg-white/20 hover:text-white"
             }`}
@@ -208,7 +208,7 @@ export function CertificationsContent(): ReactNode {
             <button
               key={provider}
               onClick={() => setActiveProvider(provider)}
-              className={`px-3 py-2 text-sm font-medium rounded-lg transition-all flex items-center gap-2 ${activeProvider === provider
+              className={`mobile-type-label px-3 py-2 text-sm font-medium rounded-lg transition-all flex items-center gap-2 ${activeProvider === provider
                   ? "text-white"
                   : "bg-white/5 text-white/70 hover:bg-white/20 hover:text-white"
                 }`}
@@ -241,7 +241,7 @@ export function CertificationsContent(): ReactNode {
           {/* Featured Certs */}
           {featuredCerts.length > 0 && (
             <div className="mb-8">
-              <h3 className="text-sm font-medium text-[rgb(var(--color-fg-tertiary))] uppercase tracking-wider mb-4">
+              <h3 className="mobile-type-label text-sm font-medium text-[rgb(var(--color-fg-tertiary))] uppercase tracking-wider mb-4">
                 Featured
               </h3>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -257,7 +257,7 @@ export function CertificationsContent(): ReactNode {
           {/* Regular Certs */}
           {regularCerts.length > 0 && (
             <div>
-              <h3 className="text-sm font-medium text-[rgb(var(--color-fg-tertiary))] uppercase tracking-wider mb-4">
+              <h3 className="mobile-type-label text-sm font-medium text-[rgb(var(--color-fg-tertiary))] uppercase tracking-wider mb-4">
                 All Certifications
               </h3>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -348,34 +348,34 @@ function CertCard({ cert, onClick }: CertCardProps): ReactNode {
         {/* Featured ribbon - top right corner, tilted */}
         {cert.featured && (
           <div className="absolute -top-1 -right-1 overflow-hidden w-24 h-24 pointer-events-none">
-            <div className="absolute top-4 -right-6 rotate-45 w-28 text-center py-1 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-black text-[10px] font-bold uppercase tracking-wider shadow-lg">
+            <div className="mobile-type-caption absolute top-4 -right-6 rotate-45 w-28 text-center py-1 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-black text-[10px] font-bold uppercase tracking-wider shadow-lg">
               Featured
             </div>
           </div>
         )}
 
         {/* Title */}
-        <h3 className="text-lg font-semibold mb-2">
+        <h3 className="mobile-type-title text-lg font-semibold mb-2">
           {cert.shortName ?? cert.name}
         </h3>
 
         {/* Full name if different */}
         {cert.shortName && (
-          <p className="text-sm text-[rgb(var(--color-fg-secondary))] mb-4 line-clamp-2">
+          <p className="mobile-type-body text-sm text-[rgb(var(--color-fg-secondary))] mb-4 line-clamp-2">
             {cert.name}
           </p>
         )}
 
         {/* Meta info */}
         <ul className="space-y-2 mb-4">
-          <li className="text-sm text-[rgb(var(--color-fg-secondary))] flex items-center gap-2">
+          <li className="mobile-type-body text-sm text-[rgb(var(--color-fg-secondary))] flex items-center gap-2">
             <span
               className="w-1.5 h-1.5 rounded-full shrink-0"
               style={{ background: colors.text }}
             />
             {info?.name ?? cert.provider.toUpperCase()}
           </li>
-          <li className="text-sm text-[rgb(var(--color-fg-secondary))] flex items-center gap-2">
+          <li className="mobile-type-body text-sm text-[rgb(var(--color-fg-secondary))] flex items-center gap-2">
             <span
               className="w-1.5 h-1.5 rounded-full shrink-0"
               style={{ background: colors.text }}
@@ -395,7 +395,7 @@ function CertCard({ cert, onClick }: CertCardProps): ReactNode {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/30 transition-colors"
+              className="mobile-type-label inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/30 transition-colors"
             >
               <FileText className="w-3.5 h-3.5" />
               View PDF
@@ -408,7 +408,7 @@ function CertCard({ cert, onClick }: CertCardProps): ReactNode {
                 e.stopPropagation();
                 onClick();
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/30 transition-colors"
+              className="mobile-type-label inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/30 transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               View Details
@@ -521,7 +521,7 @@ function CertModal({ cert, onClose }: CertModalProps): ReactNode {
                 href={cert.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white/80 text-xs flex items-center gap-1.5 transition-colors"
+                className="mobile-type-label absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white/80 text-xs flex items-center gap-1.5 transition-colors"
               >
                 <FileText className="w-3.5 h-3.5" />
                 Open in new tab
@@ -548,11 +548,11 @@ function CertModal({ cert, onClose }: CertModalProps): ReactNode {
                 <Badge variant="default" size="sm" className="mb-2">
                   {info?.name ?? cert.provider.toUpperCase()}
                 </Badge>
-                <h2 className="text-xl font-bold">{cert.shortName ?? cert.name}</h2>
+                <h2 className="mobile-type-title text-xl font-bold">{cert.shortName ?? cert.name}</h2>
               </div>
             </div>
 
-            <p className="text-[rgb(var(--color-fg-secondary))] mb-4">{cert.name}</p>
+            <p className="mobile-type-body text-[rgb(var(--color-fg-secondary))] mb-4">{cert.name}</p>
 
             <div className="flex items-center gap-4 text-sm text-[rgb(var(--color-fg-tertiary))] mb-6">
               <span className="flex items-center gap-1.5">
@@ -580,7 +580,7 @@ function CertModal({ cert, onClose }: CertModalProps): ReactNode {
                   href={cert.verificationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/30 transition-colors"
+                  className="mobile-type-label inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/30 transition-colors"
                 >
                   <ExternalLink className="w-4 h-4" />
                   Verify Credential
