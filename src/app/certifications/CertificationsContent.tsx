@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import dynamic from "next/dynamic";
+import { MobileProviderSelect } from "./MobileProviderSelect";
 import { useMediaQuery } from "@/hooks";
 import { useHoverEffects } from "@/hooks/useHoverEffects";
 import { useSearchParams } from "next/navigation";
@@ -11,7 +12,7 @@ import { SectionWrapper, SectionHeading, Breadcrumbs, LiquidGlassCard, Badge, Em
 import Image from "next/image";
 import { certifications } from "@/data";
 import type { CertificationProvider, Certification } from "@/types";
-import { Award, ExternalLink, Calendar, X, Search, FileText, ChevronDown } from "lucide-react";
+import { Award, ExternalLink, Calendar, X, Search, FileText } from "lucide-react";
 import { Icon } from "@iconify/react";
 import type { ReactNode } from "react";
 
@@ -202,16 +203,8 @@ export function CertificationsContent(): ReactNode {
       />
 
       <div className="md:hidden mb-8">
-        <label htmlFor="mobile-certification-provider" className="mobile-type-label block mb-2 text-white/70">Certificate provider</label>
-        <div className="relative">
-          <select id="mobile-certification-provider" value={activeProvider}
-            onChange={event => setActiveProvider(event.target.value as CertificationProvider | "all")}
-            className="mobile-type-body w-full min-h-12 appearance-none rounded-2xl border border-white/15 bg-white/5 backdrop-blur-sm py-3 pl-4 pr-12 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50">
-            <option value="all" className="bg-slate-950 text-white">All providers ({certifications.length})</option>
-            {providers.map(({ provider, count }) => <option key={provider} value={provider} className="bg-slate-950 text-white">{providerInfo[provider]?.name ?? provider} ({count})</option>)}
-          </select>
-          <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 size-5 text-cyan-300" />
-        </div>
+        <MobileProviderSelect value={activeProvider} onChange={value => setActiveProvider(value as CertificationProvider | "all")}
+          options={[{ value: "all", label: "All providers", count: certifications.length }, ...providers.map(({ provider, count }) => ({ value: provider, label: providerInfo[provider]?.name ?? provider, count }))]} />
         <p role="status" className="mobile-type-label text-white/60 mt-2">{filteredCerts.length} certificate{filteredCerts.length === 1 ? "" : "s"}</p>
       </div>
 
