@@ -687,3 +687,51 @@ body::after {
     padding-top: 1.5rem;
   }
 }
+
+/* Full-screen mobile certificate viewing, with controls outside the zoom canvas. */
+.mobile-certificate-viewer {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  color: #f8fafc;
+  background: #0b101c;
+  overflow: hidden;
+}
+.mobile-certificate-viewer[open] { display: flex; flex-direction: column; }
+.mobile-certificate-viewer::backdrop { background: #0b101c; }
+.certificate-viewer-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem 1rem;
+}
+.certificate-viewer-content { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #050810; }
+.certificate-viewer-icon, .mobile-testimonial-control {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  background: #172235;
+  color: #f8fafc;
+}
+.certificate-viewer-icon:disabled, .mobile-testimonial-control:disabled { opacity: 0.35; cursor: default; }
+.certificate-zoom-stage { position: relative; }
+.certificate-zoom-image { position: relative; }
+.certificate-viewer-actions { display: flex; flex-wrap: wrap; flex-shrink: 0; gap: 0.75rem; padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom)); }
+.certificate-viewer-action, .certificate-format-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.5rem 1rem; border-radius: 0.75rem; border: 1px solid rgb(255 255 255 / 0.2); background: #172235; font-size: var(--mobile-type-label-size); line-height: var(--mobile-type-label-leading); font-weight: 600; }
+.certificate-viewer-action { flex: 1; }
+.certificate-verify-action, .certificate-format-button[aria-pressed="true"] { background: #67e8f9; color: #07121a; border-color: #67e8f9; }
+.mobile-testimonial-track { scrollbar-width: none; }
+.mobile-testimonial-track::-webkit-scrollbar { display: none; }

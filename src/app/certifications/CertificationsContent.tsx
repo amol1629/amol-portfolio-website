@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef, useCallback } from "react";
+import dynamic from "next/dynamic";
+import { useMediaQuery } from "@/hooks";
 import { useHoverEffects } from "@/hooks/useHoverEffects";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -12,6 +14,8 @@ import type { CertificationProvider, Certification } from "@/types";
 import { Award, ExternalLink, Calendar, X, Search, FileText } from "lucide-react";
 import { Icon } from "@iconify/react";
 import type { ReactNode } from "react";
+
+const MobileCertificateViewer = dynamic(() => import("./MobileCertificateViewer").then(mod => mod.MobileCertificateViewer));
 
 interface ProviderInfo {
   name: string;
@@ -141,6 +145,17 @@ export function CertificationsContent(): ReactNode {
 
   const [activeProvider, setActiveProvider] = useState<CertificationProvider | "all">("all");
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
+  const certificateTriggerRef = useRef<HTMLElement | null>(null);
+  const openCertificate = (cert: Certification) => {
+    certificateTriggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setSelectedCert(cert);
+  };
+  const closeCertificate = () => {
+    setSelectedCert(null);
+  };
+  const restoreCertificateFocus = useCallback(() => {
+    certificateTriggerRef.current?.focus({ preventScroll: true });
+  }, []);
   const [showAll, setShowAll] = useState(false);
   const INITIAL_VISIBLE_COUNT = 6;
 
@@ -248,7 +263,7 @@ export function CertificationsContent(): ReactNode {
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {featuredCerts.map((cert) => (
                   <div key={cert.id}>
-                    <CertCard cert={cert} onClick={() => setSelectedCert(cert)} />
+                    <CertCard cert={cert} onClick={() => openCertificate(cert)} />
                   </div>
                 ))}
               </div>
@@ -264,7 +279,7 @@ export function CertificationsContent(): ReactNode {
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {regularCerts.map((cert) => (
                   <div key={cert.id}>
-                    <CertCard cert={cert} onClick={() => setSelectedCert(cert)} />
+                    <CertCard cert={cert} onClick={() => openCertificate(cert)} />
                   </div>
                 ))}
               </div>
@@ -289,7 +304,7 @@ export function CertificationsContent(): ReactNode {
       {/* Detail Modal */}
       <AnimatePresence>
         {selectedCert && (
-          <CertModal cert={selectedCert} onClose={() => setSelectedCert(null)} />
+          <CertModal cert={selectedCert} onClose={closeCertificate} onRestoreFocus={restoreCertificateFocus} />
         )}
       </AnimatePresence>
     </SectionWrapper>
@@ -402,11 +417,12 @@ function CertCard({ cert, onClick }: CertCardProps): ReactNode {
               View PDF
             </a>
           )}
-          {cert.badgeImage && (
+          {(cert.badgeImage || cert.pdfUrl || cert.verificationUrl) && (
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
+                e.currentTarget.focus({ preventScroll: true });
                 onClick();
               }}
               className="mobile-type-label inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/30 transition-colors"
@@ -422,11 +438,17 @@ function CertCard({ cert, onClick }: CertCardProps): ReactNode {
 }
 
 interface CertModalProps {
+  onRestoreFocus?: () => void;
   cert: Certification;
   onClose: () => void;
 }
 
-function CertModal({ cert, onClose }: CertModalProps): ReactNode {
+function CertModal({ cert, onClose, onRestoreFocus }: CertModalProps): ReactNode {
+  const isDesktop = useMediaQuery("(min-width: 768px)");
+  return isDesktop ? <DesktopCertModal cert={cert} onClose={onClose} /> : <MobileCertificateViewer cert={cert} onClose={onClose} onRestoreFocus={onRestoreFocus} />;
+}
+
+function DesktopCertModal({ cert, onClose }: CertModalProps): ReactNode {
   const enableHover = useHoverEffects();
   const info = providerInfo[cert.provider];
   const color = info?.color ?? "#06b6d4";
