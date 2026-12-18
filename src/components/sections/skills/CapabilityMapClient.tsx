@@ -64,7 +64,7 @@ const CapabilityCard = memo(function CapabilityCard({ capability, isExpanded, on
       <h3 className="mobile-type-title text-lg font-bold mb-2 text-[rgb(var(--color-fg-primary))]">
         {capability.title}
       </h3>
-      <p className="mobile-type-body text-sm text-[rgb(var(--color-fg-secondary))] mb-4 line-clamp-2">
+      <p className="mobile-type-body text-sm text-[rgb(var(--color-fg-secondary))] mb-4">
         {capability.description}
       </p>
 
@@ -97,7 +97,7 @@ const CapabilityCard = memo(function CapabilityCard({ capability, isExpanded, on
                       key={skill.name}
                       className="relative group/skill flex items-center gap-2 px-3 py-2 bg-white/[0.03] rounded-lg border border-white/5 hover:bg-white/[0.06] hover:border-white/10 transition-all duration-200"
                     >
-                      <Icon icon={skill.icon} className="w-5 h-5" />
+                      <Icon icon={skill.icon} className={`w-5 h-5 shrink-0 ${skill.monochrome ? "brightness-0 invert" : ""}`} />
                       <span className="text-sm text-[rgb(var(--color-fg-secondary))]">
                         {skill.name}
                       </span>

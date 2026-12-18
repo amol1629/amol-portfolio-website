@@ -50,7 +50,7 @@ const TestimonialCard = memo(function TestimonialCard({ testimonial, isMasonry =
       className={`group h-full ${isMasonry ? "w-full" : "w-[400px] md:w-[450px] flex-shrink-0"}`}
     >
       <LiquidGlassCard
-        className={`h-full relative overflow-hidden transition-all duration-300 flex flex-col ${isMasonry ? "min-h-[280px]" : ""}`}
+        className={`h-full relative overflow-hidden flex flex-col ${isMasonry ? "min-h-[280px]" : ""}`}
         style={{
           boxShadow: `0 0 0 1px ${colors.border}, 0 4px 20px rgba(0,0,0,0.2)`,
         }}
@@ -325,7 +325,8 @@ function TestimonialsClientComponent({ testimonials }: TestimonialsClientProps):
                 <ChevronRight className="w-5 h-5" />
               </button>
 
-              <div className="overflow-hidden px-4">
+              {/* Keep horizontal clipping while leaving room for hover lift and shadows. */}
+              <div className="overflow-hidden px-4 py-8 -my-8">
                 <div
                   ref={scrollRef}
                   className="flex gap-6"
