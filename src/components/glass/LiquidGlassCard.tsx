@@ -33,7 +33,7 @@ export function LiquidGlassCard({
 
   return (
     <div
-      className={`group/card relative isolate overflow-hidden rounded-2xl bg-[rgba(5,4,8,0.18)] transition-[transform,box-shadow,background-color] duration-300 ease-out md:hover:-translate-y-[3px] hover:bg-[rgba(22,12,41,0.22)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.25),0_4px_12px_rgba(0,0,0,0.15)] ${className}`}
+      className={`group/card relative isolate overflow-hidden rounded-2xl bg-[rgba(5,4,8,0.18)] transition-[translate,box-shadow,background-color] duration-[400ms] ease-out motion-safe:md:hover:-translate-y-[3px] hover:bg-[rgba(22,12,41,0.22)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.25),0_4px_12px_rgba(0,0,0,0.15)] ${className}`}
       onClick={onClick}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
@@ -42,29 +42,29 @@ export function LiquidGlassCard({
     >
       {/* Background layer (replaces ::before) - GPU optimized */}
       <div
-        className="absolute inset-0 rounded-[inherit] z-0 backdrop-blur-[10px] backdrop-saturate-150 transition-colors duration-300 will-change-[backdrop-filter] transform-gpu [contain:paint]"
+        className="absolute inset-0 rounded-[inherit] z-0 backdrop-blur-[10px] backdrop-saturate-150 [contain:paint]"
         style={{ backgroundColor: stableBackground }}
       />
 
       <div
-        className="absolute inset-0 rounded-[inherit] z-0 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 pointer-events-none"
+        className="absolute inset-0 rounded-[inherit] z-0 opacity-0 transition-opacity duration-[400ms] ease-out group-hover/card:opacity-100 pointer-events-none"
         style={{ backgroundColor: hoverBackground }}
       />
 
       {/* Border layer (replaces ::after) */}
       <div
-        className="absolute inset-0 rounded-[inherit] z-[1] pointer-events-none border border-white/[0.08] transition-all duration-300 ease-out group-hover/card:border-white/20 group-hover/card:shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]"
+        className="absolute inset-0 rounded-[inherit] z-[1] pointer-events-none border border-white/[0.08] transition-[border-color,box-shadow] duration-[400ms] ease-out group-hover/card:border-white/20 group-hover/card:shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]"
       />
 
       {/* Top border glow - appears on hover */}
       {!disableHoverGlow && (
         <>
           <div
-            className="absolute top-0 left-0 right-0 h-[2px] z-10 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500"
+            className="absolute top-0 left-0 right-0 h-[2px] z-10 opacity-0 group-hover/card:opacity-100 transition-opacity duration-[400ms] ease-out"
             style={{ background: `linear-gradient(90deg, transparent, ${glowColor}, transparent)` }}
           />
           <div
-            className="absolute top-0 left-1/4 right-1/4 h-6 blur-xl z-0 opacity-0 group-hover/card:opacity-40 transition-opacity duration-500"
+            className="absolute top-0 left-1/4 right-1/4 h-6 blur-xl z-0 opacity-0 group-hover/card:opacity-40 transition-opacity duration-[400ms] ease-out"
             style={{ background: glowColor }}
           />
         </>

@@ -3,6 +3,7 @@ import type { GlassAccent } from "@/components/shared";
 export interface CapabilitySkill {
   name: string;
   icon: string;
+  monochrome?: boolean;
   years?: number;
   level?: "Expert" | "Advanced" | "Proficient";
 }
@@ -76,12 +77,12 @@ export const CAPABILITIES_DATA: CapabilityData[] = [
     description: "Integrating OpenAI, Anthropic Claude, and RAG-based agent workflows into production applications.",
     icon: "lucide:sparkles",
     skills: [
-      { name: "OpenAI API", icon: "logos:openai-icon", years: 3, level: "Expert" },
-      { name: "Anthropic Claude", icon: "logos:anthropic-icon", years: 3, level: "Expert" },
+      { name: "OpenAI API", icon: "logos:openai-icon", monochrome: true, years: 3, level: "Expert" },
+      { name: "Anthropic Claude", icon: "logos:anthropic-icon", monochrome: true, years: 3, level: "Expert" },
       { name: "Google Gemini", icon: "logos:google-gemini", years: 3, level: "Expert" },
       { name: "RAG", icon: "mdi:database-search", years: 3, level: "Expert" },
       { name: "Prompt Engineering", icon: "mdi:chat-processing", years: 3, level: "Expert" },
-      { name: "GitHub Copilot", icon: "logos:github-copilot", years: 3, level: "Expert" },
+      { name: "GitHub Copilot", icon: "logos:github-copilot", monochrome: true, years: 3, level: "Expert" },
     ],
     projects: [
       { name: "AI Assessment Platform", slug: "ai-assessment-platform" },
@@ -96,7 +97,7 @@ export const CAPABILITIES_DATA: CapabilityData[] = [
     icon: "lucide:database",
     skills: [
       { name: "Node.js", icon: "logos:nodejs-icon", years: 4, level: "Expert" },
-      { name: "Express.js", icon: "logos:express", years: 4, level: "Expert" },
+      { name: "Express.js", icon: "logos:express", monochrome: true, years: 4, level: "Expert" },
       { name: "GraphQL", icon: "logos:graphql", years: 3, level: "Advanced" },
       { name: "MongoDB", icon: "logos:mongodb-icon", years: 3, level: "Advanced" },
       { name: "Redis", icon: "logos:redis", years: 3, level: "Advanced" },
@@ -120,7 +121,7 @@ export const CAPABILITIES_DATA: CapabilityData[] = [
       { name: "Tailwind CSS", icon: "logos:tailwindcss-icon", years: 5, level: "Expert" },
       { name: "ShadCN", icon: "simple-icons:shadcnui", years: 4, level: "Expert" },
       { name: "Figma", icon: "logos:figma", years: 4, level: "Expert" },
-      { name: "Framer Motion", icon: "logos:framer", years: 4, level: "Expert" },
+      { name: "Framer Motion", icon: "logos:framer", monochrome: true, years: 4, level: "Expert" },
       { name: "Bootstrap", icon: "logos:bootstrap", years: 5, level: "Expert" },
       { name: "Sass", icon: "logos:sass", years: 5, level: "Expert" },
     ],
