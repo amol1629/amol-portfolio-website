@@ -46,17 +46,17 @@ export function SectionHeading({
   };
 
   const content = (
-    <div className={cn("max-w-2xl mb-12", alignClasses[align], className)}>
+    <div className={cn("max-w-2xl mb-8 md:mb-12", alignClasses[align], className)}>
       {label && (
-        <p className="text-sm font-mono text-[rgb(var(--color-accent-cyan))] mb-3 uppercase tracking-wider">
+        <p className="mobile-type-caption text-sm font-mono text-[rgb(var(--color-accent-cyan))] mb-3 uppercase tracking-wider">
           {label}
         </p>
       )}
-      <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-balance">
+      <h2 className="mobile-type-heading text-3xl md:text-4xl font-bold tracking-tight text-balance">
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-lg text-[rgb(var(--color-fg-secondary))] text-pretty">
+        <p className="mobile-type-body mt-4 text-lg text-[rgb(var(--color-fg-secondary))] text-pretty">
           {description}
         </p>
       )}

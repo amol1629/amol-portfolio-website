@@ -33,7 +33,7 @@ export function LiquidGlassCard({
 
   return (
     <div
-      className={`group/card relative isolate overflow-hidden rounded-2xl bg-[rgba(5,4,8,0.18)] transition-[transform,box-shadow,background-color] duration-300 ease-out hover:-translate-y-[3px] hover:bg-[rgba(22,12,41,0.22)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.25),0_4px_12px_rgba(0,0,0,0.15)] ${className}`}
+      className={`group/card relative isolate overflow-hidden rounded-2xl bg-[rgba(5,4,8,0.18)] transition-[transform,box-shadow,background-color] duration-300 ease-out md:hover:-translate-y-[3px] hover:bg-[rgba(22,12,41,0.22)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.25),0_4px_12px_rgba(0,0,0,0.15)] ${className}`}
       onClick={onClick}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}

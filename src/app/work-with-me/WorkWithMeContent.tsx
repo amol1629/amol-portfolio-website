@@ -79,8 +79,8 @@ export function WorkWithMeContent(): ReactNode {
                   >
                     <Icon className="w-7 h-7" style={{ color: colors.text }} />
                   </div>
-                  <h3 className="text-lg font-semibold mb-2">{step.title}</h3>
-                  <p className="text-sm text-[rgb(var(--color-fg-secondary))]">
+                  <h3 className="mobile-type-title text-lg font-semibold mb-2">{step.title}</h3>
+                  <p className="mobile-type-body text-sm text-[rgb(var(--color-fg-secondary))]">
                     {step.description}
                   </p>
                 </LiquidGlassCard>
@@ -99,7 +99,7 @@ export function WorkWithMeContent(): ReactNode {
 
 function HeroSection(): ReactNode {
   return (
-    <SectionWrapper className="pt-24 pb-12">
+    <SectionWrapper className="page-top-spacing pt-24 pb-12">
       <div className="max-w-3xl mx-auto text-center">
         {/* Pulsing green dot badge */}
         <Badge variant="success" className="mb-6">
@@ -110,19 +110,19 @@ function HeroSection(): ReactNode {
           Currently accepting new projects
         </Badge>
 
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
+        <h1 className="mobile-type-page text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
           Let&apos;s build something{" "}
           <span className="gradient-text">exceptional</span>
         </h1>
 
-        <p className="text-xl text-[rgb(var(--color-fg-secondary))] mb-4">
+        <p className="mobile-type-body text-xl text-[rgb(var(--color-fg-secondary))] mb-4">
           Partner with a technical consultant who understands both the code and
           the business. From architecture to implementation, I help teams build
           software that scales.
         </p>
 
         {/* Social proof line */}
-        <p className="text-sm text-[rgb(var(--color-fg-tertiary))] mb-8">
+        <p className="mobile-type-body text-sm text-[rgb(var(--color-fg-tertiary))] mb-8">
           10+ enterprise projects &bull; Fortune 500 clients &bull; 5+ years experience
         </p>
 
@@ -256,10 +256,10 @@ function CTASection(): ReactNode {
       }
     >
       <div className="max-w-2xl mx-auto text-center">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">
+        <h2 className="mobile-type-heading text-3xl md:text-4xl font-bold mb-4">
           Ready to get started?
         </h2>
-        <p className="text-lg text-[rgb(var(--color-fg-secondary))] mb-8">
+        <p className="mobile-type-body text-lg text-[rgb(var(--color-fg-secondary))] mb-8">
           Book a free 30-minute discovery call to discuss your project and see
           how I can help.
         </p>

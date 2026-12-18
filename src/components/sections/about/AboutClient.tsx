@@ -53,7 +53,7 @@ function StatsSection({ stats }: { stats: AboutData["stats"] }): ReactNode {
 function ExpertiseSection({ expertise }: { expertise: AboutData["expertise"] }): ReactNode {
   return (
     <div className="pt-6">
-      <p className="text-xs uppercase tracking-wider text-[rgb(var(--color-fg-secondary))] mb-3">
+      <p className="mobile-type-caption text-xs uppercase tracking-wider text-[rgb(var(--color-fg-secondary))] mb-3">
         What I Do Best
       </p>
       <div className="flex flex-wrap gap-2">
@@ -77,7 +77,7 @@ function ExpertiseSection({ expertise }: { expertise: AboutData["expertise"] }):
 function CurrentFocusSection({ currentFocus }: { currentFocus: AboutData["currentFocus"] }): ReactNode {
   return (
     <div className="pt-4">
-      <p className="text-sm">
+      <p className="mobile-type-body text-sm">
         <span className="text-[rgb(var(--color-fg-primary))/80]">Currently exploring:</span>{" "}
         {currentFocus.map((focus, idx) => (
           <span key={focus}>
@@ -115,7 +115,7 @@ function SocialLinksSection({ socialLinks, resumePath, resumeFilename }: { socia
       <a
         href={resumePath}
         download={resumeFilename}
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 text-white border border-cyan-500/30 hover:from-cyan-500/30 hover:to-purple-500/30 hover:border-cyan-400/50 transition-all text-sm font-medium"
+        className="mobile-type-label inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 text-white border border-cyan-500/30 hover:from-cyan-500/30 hover:to-purple-500/30 hover:border-cyan-400/50 transition-all text-sm font-medium"
       >
         <Download className="w-4 h-4" />
         Download Resume
@@ -137,17 +137,17 @@ function AboutClientComponent({ data }: AboutClientProps): ReactNode {
         whileInView="visible"
         viewport={{ once: true, margin: "-50px" }}
         variants={variants}
-        className="grid md:grid-cols-2 gap-12 items-center mb-20"
+        className="grid md:grid-cols-2 gap-8 md:gap-12 items-center mb-10 md:mb-20"
       >
         <motion.div variants={childVariants}>
-          <div className="max-w-[200px] sm:max-w-[280px] md:max-w-[448px] mx-auto">
+          <div className="max-w-[200px] sm:max-w-[280px] md:max-w-[448px] mx-auto aspect-square overflow-hidden rounded-full md:aspect-auto md:overflow-visible md:rounded-none">
             <Image
               src={data.profileImage}
               alt={data.name}
               width={448}
               height={448}
               sizes="(max-width: 640px) 200px, (max-width: 768px) 280px, 448px"
-              className="rounded-2xl object-cover w-full h-auto"
+              className="rounded-full md:rounded-2xl object-cover w-full h-full md:h-auto"
               priority
             />
           </div>
@@ -155,10 +155,10 @@ function AboutClientComponent({ data }: AboutClientProps): ReactNode {
 
         <motion.div variants={childVariants} className="space-y-6">
           <div>
-            <h3 className="text-4xl font-bold mb-2 bg-gradient-to-r from-pink-400 via-purple-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">
+            <h3 className="mobile-type-heading text-4xl font-bold mb-2 bg-gradient-to-r from-pink-400 via-purple-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">
               {data.name}
             </h3>
-            <p className="text-lg text-cyan-400 mb-4">{data.title}</p>
+            <p className="mobile-type-body text-lg text-cyan-400 mb-4">{data.title}</p>
           </div>
 
           {/* Desktop: show all paragraphs */}
@@ -167,9 +167,9 @@ function AboutClientComponent({ data }: AboutClientProps): ReactNode {
               <p
                 key={idx}
                 className={
-                  idx === 0
+                  `mobile-type-body ${idx === 0
                     ? "text-lg text-[rgb(var(--color-fg-primary))] leading-relaxed"
-                    : "text-[rgb(var(--color-fg-primary))/90] leading-relaxed"
+                    : "text-[rgb(var(--color-fg-primary))/90] leading-relaxed"}`
                 }
               >
                 {paragraph}
@@ -183,9 +183,9 @@ function AboutClientComponent({ data }: AboutClientProps): ReactNode {
               <p
                 key={idx}
                 className={
-                  idx === 0
+                  `mobile-type-body ${idx === 0
                     ? "text-lg text-[rgb(var(--color-fg-primary))] leading-relaxed"
-                    : "text-[rgb(var(--color-fg-primary))/90] leading-relaxed"
+                    : "text-[rgb(var(--color-fg-primary))/90] leading-relaxed"}`
                 }
               >
                 {paragraph}
@@ -198,7 +198,7 @@ function AboutClientComponent({ data }: AboutClientProps): ReactNode {
                 {data.bio.slice(2).map((paragraph, idx) => (
                   <p
                     key={idx + 2}
-                    className="text-[rgb(var(--color-fg-primary))/90] leading-relaxed"
+                    className="mobile-type-body text-[rgb(var(--color-fg-primary))/90] leading-relaxed"
                   >
                     {paragraph}
                   </p>
@@ -212,7 +212,7 @@ function AboutClientComponent({ data }: AboutClientProps): ReactNode {
 
             <button
               onClick={() => setShowAllBio(!showAllBio)}
-              className="inline-flex items-center gap-1 text-cyan-400 text-sm font-medium hover:text-cyan-300 transition-colors"
+              className="mobile-type-label inline-flex items-center gap-1 text-cyan-400 text-sm font-medium hover:text-cyan-300 transition-colors"
             >
               {showAllBio ? (
                 <>
@@ -249,11 +249,11 @@ function AboutClientComponent({ data }: AboutClientProps): ReactNode {
         variants={childVariants}
         className="max-w-3xl"
       >
-        <h3 className="text-2xl font-bold mb-4">{data.approach.title}</h3>
+        <h3 className="mobile-type-title text-2xl font-bold mb-4">{data.approach.title}</h3>
         <div className="space-y-4 text-[rgb(var(--color-fg-secondary))]">
-          <p className="text-lg text-pretty">{data.approach.intro}</p>
+          <p className="mobile-type-body text-lg text-pretty">{data.approach.intro}</p>
           {data.approach.points.map((point) => (
-            <p key={point.label} className="text-pretty">
+            <p key={point.label} className="mobile-type-body text-pretty">
               <span className="text-white font-medium">{point.label}:</span> {point.text}
             </p>
           ))}

@@ -97,7 +97,7 @@ export function TrustLayer(): ReactNode {
         transition={{ duration: 0.6 }}
         className="text-center mb-12 md:mb-16"
       >
-        <p className="text-[rgb(var(--color-fg-secondary))] text-lg md:text-xl max-w-2xl mx-auto">
+        <p className="mobile-type-body text-[rgb(var(--color-fg-secondary))] text-lg md:text-xl max-w-2xl mx-auto">
           Trusted by enterprises to architect scalable frontend systems
         </p>
       </motion.div>
@@ -123,7 +123,7 @@ export function TrustLayer(): ReactNode {
         transition={{ duration: 0.6, delay: 0.4 }}
         className="mt-12 md:mt-16 pt-8 md:pt-12 border-t border-white/5"
       >
-        <p className="text-center text-xs uppercase tracking-[0.2em] text-[rgb(var(--color-fg-tertiary))] mb-6">
+        <p className="mobile-type-caption text-center text-xs uppercase tracking-[0.2em] text-[rgb(var(--color-fg-tertiary))] mb-6">
           Experience With
         </p>
         <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
@@ -155,12 +155,12 @@ function TrustCardComponent({ card, variants }: TrustCardProps): ReactNode {
         {/* Icon + Title */}
         <div className="flex items-center gap-3 mb-4">
           <div
-            className="w-10 h-10 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
+            className="w-10 h-10 rounded-xl flex items-center justify-center transition-transform duration-300 md:group-hover:scale-110"
             style={{ background: colors.bg }}
           >
             <Icon icon={card.icon} className="w-5 h-5" style={{ color: colors.text }} />
           </div>
-          <h3 className="font-semibold text-[rgb(var(--color-fg-primary))]">{card.title}</h3>
+          <h3 className="mobile-type-title font-semibold text-[rgb(var(--color-fg-primary))]">{card.title}</h3>
         </div>
 
         {/* Items */}
@@ -168,7 +168,7 @@ function TrustCardComponent({ card, variants }: TrustCardProps): ReactNode {
           {card.items.map((item, i) => (
             <li
               key={i}
-              className="flex items-center gap-2 text-sm text-[rgb(var(--color-fg-secondary))]"
+              className="mobile-type-body flex items-center gap-2 text-sm text-[rgb(var(--color-fg-secondary))]"
             >
               <span
                 className="w-1 h-1 rounded-full"

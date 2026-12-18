@@ -178,8 +178,10 @@ body::after {
   transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-.image-zoom:hover img {
-  transform: scale(1.05);
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .image-zoom:hover img {
+    transform: scale(1.05);
+  }
 }
 
 /* ============================================
@@ -501,11 +503,13 @@ body::after {
     box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-.premium-card:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 20px 40px -15px rgba(0, 0, 0, 0.3),
-    0 0 60px -20px rgb(var(--color-accent-cyan) / 0.15);
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .premium-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 20px 40px -15px rgba(0, 0, 0, 0.3),
+      0 0 60px -20px rgb(var(--color-accent-cyan) / 0.15);
+  }
 }
 
 /* Text reveal animation */
@@ -641,3 +645,96 @@ body::after {
 .hero-gradient-text--animated {
   background-size: 100% 100%;
 }
+
+/* Mobile type roles: keep desktop styles and browser text resizing intact. */
+@media (max-width: 767px) {
+  .mobile-type-display {
+    font-size: var(--mobile-type-display-size);
+    line-height: var(--mobile-type-display-leading);
+  }
+  .mobile-type-page {
+    font-size: var(--mobile-type-page-size);
+    line-height: var(--mobile-type-page-leading);
+  }
+  .mobile-type-heading {
+    font-size: var(--mobile-type-heading-size);
+    line-height: var(--mobile-type-heading-leading);
+  }
+  .mobile-type-title {
+    font-size: var(--mobile-type-title-size);
+    line-height: var(--mobile-type-title-leading);
+  }
+  .mobile-type-body {
+    font-size: var(--mobile-type-body-size);
+    line-height: var(--mobile-type-body-leading);
+  }
+  .mobile-type-label {
+    font-size: var(--mobile-type-label-size);
+    line-height: var(--mobile-type-label-leading);
+  }
+  .mobile-type-caption {
+    font-size: var(--mobile-type-caption-size);
+    line-height: var(--mobile-type-caption-leading);
+  }
+  .mobile-type-display, .mobile-type-page, .mobile-type-heading { letter-spacing: -0.02em; }
+  .mobile-type-body { letter-spacing: normal; }
+  input, textarea, select { font-size: var(--mobile-type-body-size); line-height: var(--mobile-type-body-leading); }
+}
+
+/* Inner pages already start below the fixed header; keep their mobile lead-in compact. */
+@media (max-width: 767px) {
+  .page-top-spacing {
+    padding-top: 1.5rem;
+  }
+}
+
+/* Full-screen mobile certificate viewing, with controls outside the zoom canvas. */
+.mobile-certificate-viewer {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  color: #f8fafc;
+  background: rgba(5, 4, 8, 0.4);
+  backdrop-filter: blur(20px) saturate(150%);
+  overflow: hidden;
+}
+.mobile-certificate-viewer[open] { display: flex; flex-direction: column; }
+.mobile-certificate-viewer::backdrop { background: rgba(0, 0, 0, 0.2); }
+.certificate-viewer-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem 1rem;
+}
+.certificate-viewer-content { position: relative; flex: 1; min-height: 0; overflow: hidden; background: transparent; }
+/* Image-only credentials have no footer to provide home-indicator clearance. */
+.certificate-viewer-content:last-child { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
+.mobile-testimonial-control {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  background: #172235;
+  color: #f8fafc;
+}
+.certificate-viewer-icon:disabled, .mobile-testimonial-control:disabled { opacity: 0.35; cursor: default; }
+.certificate-zoom-stage { position: relative; }
+.certificate-zoom-image { position: relative; }
+.certificate-viewer-actions { display: flex; flex-wrap: wrap; flex-shrink: 0; gap: 0.75rem; padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom)); }
+.certificate-viewer-icon { width: 44px; height: 44px; flex-shrink: 0; }
+.certificate-viewer-action { gap: 0.5rem; min-height: 44px; padding: 0.5rem 1rem; }
+.certificate-viewer-action { flex: 1; }
+.mobile-testimonial-track { scrollbar-width: none; }
+.mobile-testimonial-track::-webkit-scrollbar { display: none; }

@@ -4,8 +4,8 @@ import { useRef, useEffect, useState, memo, useMemo } from "react";
 import Image from "next/image";
 import { Star, ChevronLeft, ChevronRight, LayoutGrid, Rows3 } from "lucide-react";
 import { motion } from "framer-motion";
-import { useReducedMotion } from "@/hooks";
-import { LiquidGlassCard, glassAccentColors, Tooltip, ResponsiveShowMore } from "@/components/shared";
+import { useReducedMotion, useMediaQuery } from "@/hooks";
+import { LiquidGlassCard, glassAccentColors, Tooltip } from "@/components/shared";
 import type { Testimonial } from "./testimonials.data";
 import type { ReactNode } from "react";
 
@@ -14,14 +14,14 @@ interface TestimonialsClientProps {
 }
 
 const CARD_WIDTH = 450 + 24;
-const MOBILE_VISIBLE_COUNT = 3;
 
 interface TestimonialCardProps {
   testimonial: Testimonial;
   isMasonry?: boolean;
+  fullQuote?: boolean;
 }
 
-const TestimonialCard = memo(function TestimonialCard({ testimonial, isMasonry = false }: TestimonialCardProps): ReactNode {
+const TestimonialCard = memo(function TestimonialCard({ testimonial, isMasonry = false, fullQuote = false }: TestimonialCardProps): ReactNode {
   const colors = glassAccentColors[testimonial.accent];
   const [isInView, setIsInView] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -47,7 +47,7 @@ const TestimonialCard = memo(function TestimonialCard({ testimonial, isMasonry =
   return (
     <div
       ref={cardRef}
-      className={`group ${isMasonry ? "w-full" : "w-[400px] md:w-[450px] flex-shrink-0"}`}
+      className={`group h-full ${isMasonry ? "w-full" : "w-[400px] md:w-[450px] flex-shrink-0"}`}
     >
       <LiquidGlassCard
         className={`h-full relative overflow-hidden transition-all duration-300 flex flex-col ${isMasonry ? "min-h-[280px]" : ""}`}
@@ -102,13 +102,13 @@ const TestimonialCard = memo(function TestimonialCard({ testimonial, isMasonry =
           </div>
         </div>
 
-        <p className={`text-[rgb(var(--color-fg-secondary))] leading-relaxed mb-6 relative z-10 ${isMasonry ? "line-clamp-4" : ""}`}>
+        <p className={`mobile-type-body text-[rgb(var(--color-fg-secondary))] leading-relaxed mb-6 relative z-10 ${isMasonry && !fullQuote ? "line-clamp-4" : ""}`}>
           {testimonial.content}
         </p>
 
         <div className="flex items-center gap-4 relative z-10 mt-auto">
           <div
-            className="relative w-12 h-12 rounded-full overflow-hidden transition-transform duration-300 group-hover:scale-105"
+            className="relative w-12 h-12 rounded-full overflow-hidden transition-transform duration-300 md:group-hover:scale-105"
             style={{
               background: colors.bg,
               boxShadow: `0 0 0 2px ${colors.border}`,
@@ -148,8 +148,62 @@ const TestimonialCard = memo(function TestimonialCard({ testimonial, isMasonry =
   );
 });
 
+function MobileTestimonials({ testimonials }: TestimonialsClientProps): ReactNode {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveIndex(Number(visible.target.getAttribute("data-slide-index")));
+    }, { root: track, threshold: 0.6 });
+    Array.from(track.children).forEach(slide => observer.observe(slide));
+    return () => observer.disconnect();
+  }, [testimonials]);
+
+  const goTo = (index: number) => {
+    const track = trackRef.current;
+    const slide = track?.children[index] as HTMLElement | undefined;
+    if (track && slide) track.scrollTo({ left: slide.offsetLeft, behavior: prefersReducedMotion ? "instant" : "smooth" });
+  };
+
+  if (!testimonials.length) return null;
+
+  return (
+    <section aria-label="Client testimonials" aria-roledescription="carousel">
+      <p className="mobile-type-label text-[rgb(var(--color-fg-secondary))] mb-4">Swipe to read what teams say.</p>
+      <div ref={trackRef} tabIndex={0} aria-label="Swipeable testimonials" data-lenis-prevent
+        className="mobile-testimonial-track relative flex items-stretch gap-4 overflow-x-auto snap-x snap-mandatory overscroll-x-contain pb-2"
+        onKeyDown={event => {
+          if (event.key === "ArrowLeft") { event.preventDefault(); goTo(Math.max(0, activeIndex - 1)); }
+          else if (event.key === "ArrowRight") { event.preventDefault(); goTo(Math.min(testimonials.length - 1, activeIndex + 1)); }
+          else if (event.key === "Home") { event.preventDefault(); goTo(0); }
+          else if (event.key === "End") { event.preventDefault(); goTo(testimonials.length - 1); }
+        }}>
+        {testimonials.map((testimonial, index) => (
+          <article key={testimonial.id} data-slide-index={index} aria-label={`${index + 1} of ${testimonials.length}: ${testimonial.author}`} aria-roledescription="slide" className="shrink-0 basis-full min-w-0 snap-start snap-always">
+            <TestimonialCard testimonial={testimonial} isMasonry fullQuote />
+          </article>
+        ))}
+      </div>
+      <div className="flex items-center justify-between gap-3 mt-4">
+        <button type="button" onClick={() => goTo(activeIndex - 1)} disabled={activeIndex === 0} aria-label="Previous testimonial" className="mobile-testimonial-control"><ChevronLeft className="size-5" /></button>
+        <div className="min-w-0 text-center">
+          <p role="status" aria-live="polite" aria-atomic="true" className="mobile-type-label text-[rgb(var(--color-fg-secondary))]">{activeIndex + 1} of {testimonials.length}</p>
+          <div aria-hidden="true" className="flex flex-wrap justify-center gap-1.5 mt-2">{testimonials.map((testimonial, index) => <span key={testimonial.id} className={`h-1.5 rounded-full ${index === activeIndex ? "w-4 bg-cyan-400" : "w-1.5 bg-white/25"}`} />)}</div>
+        </div>
+        <button type="button" onClick={() => goTo(activeIndex + 1)} disabled={activeIndex === testimonials.length - 1} aria-label="Next testimonial" className="mobile-testimonial-control"><ChevronRight className="size-5" /></button>
+      </div>
+    </section>
+  );
+}
+
 function TestimonialsClientComponent({ testimonials }: TestimonialsClientProps): ReactNode {
   const prefersReducedMotion = useReducedMotion();
+  const isDesktop = useMediaQuery("(min-width: 768px)");
   const [isPaused, setIsPaused] = useState(false);
   const [viewMode, setViewMode] = useState<"carousel" | "masonry">("carousel");
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -159,7 +213,7 @@ function TestimonialsClientComponent({ testimonials }: TestimonialsClientProps):
   const totalCards = testimonials.length;
 
   useEffect(() => {
-    if (prefersReducedMotion || !scrollRef.current || viewMode !== "carousel") return;
+    if (!isDesktop || prefersReducedMotion || !scrollRef.current || viewMode !== "carousel") return;
 
     const scrollElement = scrollRef.current;
     let animationId: number;
@@ -182,7 +236,7 @@ function TestimonialsClientComponent({ testimonials }: TestimonialsClientProps):
 
     animationId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(animationId);
-  }, [prefersReducedMotion, isPaused, viewMode, totalCards]);
+  }, [isDesktop, prefersReducedMotion, isPaused, viewMode, totalCards]);
 
   const scrollToCard = (index: number) => {
     if (!scrollRef.current) return;
@@ -207,7 +261,7 @@ function TestimonialsClientComponent({ testimonials }: TestimonialsClientProps):
 
   return (
     <>
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
+      <div className="hidden md:flex md:flex-row md:items-end md:justify-between gap-4 mb-12">
         <div className="hidden md:flex items-center gap-1 p-1 rounded-lg bg-white/5 border border-white/10 self-start md:self-auto md:ml-auto">
           <Tooltip content="Carousel view" position="bottom">
             <button
@@ -240,20 +294,9 @@ function TestimonialsClientComponent({ testimonials }: TestimonialsClientProps):
         </div>
       </div>
 
-      {/* Mobile Grid View */}
+      {/* Mobile: native swipe navigation, with no autoplay or truncated quotes. */}
       <div className="md:hidden">
-        <ResponsiveShowMore initialCount={MOBILE_VISIBLE_COUNT} className="grid grid-cols-1 gap-6">
-          {testimonials.map((testimonial, index) => (
-            <motion.div
-              key={testimonial.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1, duration: 0.4 }}
-            >
-              <TestimonialCard testimonial={testimonial} isMasonry />
-            </motion.div>
-          ))}
-        </ResponsiveShowMore>
+        <MobileTestimonials testimonials={testimonials} />
       </div>
 
       {/* Desktop View */}

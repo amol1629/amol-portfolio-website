@@ -55,7 +55,7 @@ const FilterTabs = memo(function FilterTabs({ activeFilter, onFilterChange }: Fi
         <button
           key={key}
           onClick={() => onFilterChange(key)}
-          className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+          className={`mobile-type-label inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
             activeFilter === key
               ? "bg-gradient-to-r from-cyan-500/20 to-purple-500/20 text-white border border-cyan-500/30 shadow-[0_0_20px_rgba(6,182,212,0.15)]"
               : "bg-white/[0.02] text-[rgb(var(--color-fg-secondary))] border border-white/10 hover:bg-white/[0.05] hover:border-white/20"
@@ -96,11 +96,11 @@ const FeaturedSpotlight = memo(function FeaturedSpotlight({ project, variants }:
                 )}
               </div>
 
-              <h2 className="text-2xl lg:text-3xl font-bold mb-3 group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors">
+              <h2 className="mobile-type-heading text-2xl lg:text-3xl font-bold mb-3 group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors">
                 {project.title}
               </h2>
 
-              <p className="text-[rgb(var(--color-fg-secondary))] mb-6 leading-relaxed line-clamp-3">
+              <p className="mobile-type-body text-[rgb(var(--color-fg-secondary))] mb-6 leading-relaxed line-clamp-3">
                 {project.summary}
               </p>
 
@@ -143,7 +143,7 @@ const FeaturedSpotlight = memo(function FeaturedSpotlight({ project, variants }:
               <div className="relative min-h-[280px] lg:min-h-[400px] order-1 lg:order-2 flex items-center justify-center p-8 lg:p-10">
                 <div className="w-full max-w-md space-y-6">
                   <div>
-                    <h4 className="text-xs uppercase tracking-wider text-[rgb(var(--color-fg-tertiary))] mb-4">Tech Stack</h4>
+                    <h4 className="mobile-type-label text-xs uppercase tracking-wider text-[rgb(var(--color-fg-tertiary))] mb-4">Tech Stack</h4>
                     <div className="flex flex-wrap gap-3">
                       {project.techStack.map((tech) => {
                         const iconName = TECH_ICON_MAP[tech.toLowerCase()] ?? "mdi:code-tags";
@@ -234,11 +234,11 @@ const ProjectCard = memo(function ProjectCard({ project }: ProjectCardProps): Re
             )}
           </div>
 
-          <h3 className="text-lg font-bold mb-2 group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors line-clamp-2">
+          <h3 className="mobile-type-title text-lg font-bold mb-2 group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors line-clamp-2">
             {project.title}
           </h3>
 
-          <p className="text-sm text-[rgb(var(--color-fg-secondary))] mb-4 line-clamp-2 flex-1">
+          <p className="mobile-type-body text-sm text-[rgb(var(--color-fg-secondary))] mb-4 line-clamp-2 flex-1">
             {project.summary}
           </p>
 
@@ -317,7 +317,7 @@ function ProjectsContentComponent(): ReactNode {
   }, []);
 
   return (
-    <SectionWrapper className="pt-24 pb-20">
+    <SectionWrapper className="page-top-spacing pt-24 pb-20">
       <div className="text-center mb-10">
         <motion.span
           initial={{ opacity: 0, y: 10 }}
@@ -330,7 +330,7 @@ function ProjectsContentComponent(): ReactNode {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="text-4xl md:text-5xl font-bold mb-4"
+          className="mobile-type-page text-4xl md:text-5xl font-bold mb-4"
         >
           {PROJECTS_PAGE_HEADING.title}
         </motion.h1>
@@ -338,7 +338,7 @@ function ProjectsContentComponent(): ReactNode {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="text-lg text-[rgb(var(--color-fg-secondary))] max-w-2xl mx-auto"
+          className="mobile-type-body text-lg text-[rgb(var(--color-fg-secondary))] max-w-2xl mx-auto"
         >
           {PROJECTS_PAGE_HEADING.description}
         </motion.p>
@@ -371,7 +371,7 @@ function ProjectsContentComponent(): ReactNode {
                 {activeFilter === "all" && (
                   <motion.h2
                     variants={childVariants}
-                    className="text-2xl font-bold mb-6 flex items-center gap-3"
+                    className="mobile-type-heading text-2xl font-bold mb-6 flex items-center gap-3"
                   >
                     <Briefcase className="w-6 h-6 text-cyan-400" />
                     Enterprise Projects
@@ -405,7 +405,7 @@ function ProjectsContentComponent(): ReactNode {
                     <button
                       type="button"
                       onClick={() => setShowAll((prev) => !prev)}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-cyan-500/20 text-white hover:from-cyan-500/20 hover:to-purple-500/20 hover:border-cyan-500/30 transition-all duration-300"
+                      className="mobile-type-label inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-cyan-500/20 text-white hover:from-cyan-500/20 hover:to-purple-500/20 hover:border-cyan-500/30 transition-all duration-300"
                     >
                       <span>{showAll ? "Show Less" : `Show ${enterpriseProjects.length - INITIAL_VISIBLE_COUNT} More`}</span>
                       <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${showAll ? "rotate-180" : ""}`} />
@@ -421,7 +421,7 @@ function ProjectsContentComponent(): ReactNode {
                 {activeFilter === "all" && (
                   <motion.h2
                     variants={childVariants}
-                    className="text-2xl font-bold mb-6 flex items-center gap-3"
+                    className="mobile-type-heading text-2xl font-bold mb-6 flex items-center gap-3"
                   >
                     <Code2 className="w-6 h-6 text-purple-400" />
                     Personal Projects
@@ -455,7 +455,7 @@ function ProjectsContentComponent(): ReactNode {
                     <button
                       type="button"
                       onClick={() => setShowAll((prev) => !prev)}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-cyan-500/20 text-white hover:from-cyan-500/20 hover:to-purple-500/20 hover:border-cyan-500/30 transition-all duration-300"
+                      className="mobile-type-label inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-cyan-500/20 text-white hover:from-cyan-500/20 hover:to-purple-500/20 hover:border-cyan-500/30 transition-all duration-300"
                     >
                       <span>{showAll ? "Show Less" : `Show ${personalProjects.length - INITIAL_VISIBLE_COUNT} More`}</span>
                       <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${showAll ? "rotate-180" : ""}`} />

@@ -1,15 +1,30 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import type Lenis from "lenis";
 import type { ReactNode } from "react";
 
 interface SmoothScrollProviderProps {
   children: ReactNode;
 }
 
+const ScrollToTopContext = createContext<() => void>(() => {
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+});
+
+export function useScrollToTop(): () => void {
+  return useContext(ScrollToTopContext);
+}
+
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
-  const lenisRef = useRef<unknown>(null);
+  const lenisRef = useRef<Lenis | null>(null);
   const [isIdle, setIsIdle] = useState(false);
+  const scrollToTop = useCallback(() => {
+    // Reset both the browser position and Lenis's animated target/momentum.
+    lenisRef.current?.resize();
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -23,9 +38,11 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     if (!isIdle) return;
 
     let animationId: number;
-    let lenis: { raf: (time: number) => void; destroy: () => void } | null = null;
+    let cancelled = false;
+    let lenis: Lenis | null = null;
 
     import("lenis").then((mod) => {
+      if (cancelled) return;
       const Lenis = mod.default;
       lenis = new Lenis({
         duration: 1.2,
@@ -47,11 +64,12 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     });
 
     return () => {
+      cancelled = true;
       if (animationId) cancelAnimationFrame(animationId);
       if (lenis) lenis.destroy();
       lenisRef.current = null;
     };
   }, [isIdle]);
 
-  return <>{children}</>;
+  return <ScrollToTopContext.Provider value={scrollToTop}>{children}</ScrollToTopContext.Provider>;
 }

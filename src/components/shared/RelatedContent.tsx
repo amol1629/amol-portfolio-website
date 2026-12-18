@@ -65,7 +65,7 @@ export function RelatedContent({
                     src={item.image}
                     alt={item.title}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover transition-transform duration-500 md:group-hover:scale-105"
                   />
                 </div>
               ) : (item.techStack || item.metrics || item.client) && (
@@ -114,7 +114,7 @@ export function RelatedContent({
                 </p>
                 <span className="inline-flex items-center gap-1 mt-3 text-sm" style={{ color: colors.text }}>
                   Read more
-                  <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="w-3 h-3 transition-transform md:group-hover:translate-x-1" />
                 </span>
               </div>
             </LiquidGlassCard>

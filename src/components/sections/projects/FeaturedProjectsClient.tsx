@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Building2, Code2, LayoutGrid, List, TrendingUp } from "lucide-react";
 import { Icon } from "@iconify/react";
-import { useReducedMotion } from "@/hooks";
+import { useReducedMotion, useMediaQuery } from "@/hooks";
 import { Button, LiquidGlassCard, glassAccentColors, ResponsiveShowMore, Tooltip } from "@/components/shared";
 import { TECH_ICONS, CATEGORY_ACCENTS } from "./projects.data";
 import type { Project } from "@/types";
@@ -86,7 +86,7 @@ const TechStackIcons = memo(function TechStackIcons({
                 <Icon icon={iconName} className={`${iconSize} text-[rgb(var(--color-fg-secondary))]`} />
               ) : (
                 <span
-                  className={`${iconSize} flex items-center justify-center text-[10px] font-mono text-[rgb(var(--color-fg-tertiary))]`}
+                  className={`mobile-type-caption ${iconSize} flex items-center justify-center text-[10px] font-mono text-[rgb(var(--color-fg-tertiary))]`}
                 >
                   {tech.slice(0, 2)}
                 </span>
@@ -100,7 +100,7 @@ const TechStackIcons = memo(function TechStackIcons({
           <div
             className={`${containerSize} rounded-full bg-white/5 border border-white/10 flex items-center justify-center`}
           >
-            <span className="text-[10px] font-medium text-[rgb(var(--color-fg-tertiary))]">
+            <span className="mobile-type-caption text-[10px] font-medium text-[rgb(var(--color-fg-tertiary))]">
               +{techStack.length - limit}
             </span>
           </div>
@@ -116,19 +116,21 @@ function FeaturedProjectsClientComponent({
 }: FeaturedProjectsClientProps): ReactNode {
   const prefersReducedMotion = useReducedMotion();
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const isTabletOrDesktop = useMediaQuery("(min-width: 768px)");
+  const showGrid = !isTabletOrDesktop || viewMode === "grid";
   const variants = prefersReducedMotion ? {} : containerVariants;
 
   return (
     <>
       {/* Enterprise Projects */}
-      <div className="mb-16">
+      <div className="mb-10 md:mb-16">
         <div className="flex items-center gap-3 mb-8">
           <div className="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center">
             <Building2 className="w-5 h-5 text-cyan-400" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-white">Enterprise Projects</h3>
-            <p className="text-sm text-[rgb(var(--color-fg-tertiary))]">
+            <h3 className="mobile-type-title text-lg font-semibold text-white">Enterprise Projects</h3>
+            <p className="mobile-type-body text-sm text-[rgb(var(--color-fg-tertiary))]">
               Client work with measurable business impact
             </p>
           </div>
@@ -158,14 +160,14 @@ function FeaturedProjectsClientComponent({
               <Code2 className="w-5 h-5 text-purple-400" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-white">Personal Projects</h3>
-              <p className="text-sm text-[rgb(var(--color-fg-tertiary))]">
+              <h3 className="mobile-type-title text-lg font-semibold text-white">Personal Projects</h3>
+              <p className="mobile-type-body text-sm text-[rgb(var(--color-fg-tertiary))]">
                 Side projects and technical experiments
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-white/5 border border-white/10">
+          <div className="hidden md:flex items-center gap-1 p-1 rounded-lg bg-white/5 border border-white/10">
             <Tooltip content="Grid view" position="top">
               <button
                 type="button"
@@ -203,11 +205,11 @@ function FeaturedProjectsClientComponent({
         >
           <ResponsiveShowMore
             initialCount={3}
-            className={viewMode === "grid" ? "grid md:grid-cols-2 lg:grid-cols-3 gap-6" : "flex flex-col gap-4"}
+            className={showGrid ? "grid md:grid-cols-2 lg:grid-cols-3 gap-6" : "flex flex-col gap-4"}
           >
             {personalProjects.map((project, index) => (
               <StaggeredReveal key={project.id} index={index} prefersReducedMotion={prefersReducedMotion}>
-                {viewMode === "grid" ? (
+                {showGrid ? (
                   <PersonalProjectCard project={project} />
                 ) : (
                   <PersonalProjectListItem project={project} />
@@ -250,7 +252,7 @@ const EnterpriseTwoColumnCard = memo(function EnterpriseTwoColumnCard({
       <LiquidGlassCard padding="none" className="overflow-hidden">
         <div className="grid md:grid-cols-12 gap-0">
           {/* Left Column: Metrics */}
-          <div className="md:col-span-4 p-6 md:p-8 border-b md:border-b-0 md:border-r border-white/5 flex flex-col justify-center">
+          <div className="hidden md:flex md:order-1 md:col-span-4 p-6 md:p-8 md:border-r border-white/5 flex-col justify-center">
             <div className="space-y-4">
               {project.metrics.slice(0, 4).map((metric, idx) => (
                 <div key={metric.label} className="group/metric">
@@ -278,7 +280,7 @@ const EnterpriseTwoColumnCard = memo(function EnterpriseTwoColumnCard({
           </div>
 
           {/* Right Column: Content */}
-          <div className="md:col-span-8 p-6 md:p-8 flex flex-col">
+          <div className="order-1 md:order-2 md:col-span-8 p-6 md:p-8 flex flex-col">
             <div className="flex flex-wrap items-center gap-3 mb-4">
               {project.client && (
                 <span
@@ -291,11 +293,11 @@ const EnterpriseTwoColumnCard = memo(function EnterpriseTwoColumnCard({
               )}
             </div>
 
-            <h3 className="text-xl md:text-2xl font-bold mb-3 text-white group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors">
+            <h3 className="mobile-type-title text-xl md:text-2xl font-bold mb-3 text-white group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors">
               {project.title}
             </h3>
 
-            <p className="text-[rgb(var(--color-fg-secondary))] mb-6 leading-relaxed line-clamp-3">
+            <p className="mobile-type-body text-[rgb(var(--color-fg-secondary))] mb-6 leading-relaxed line-clamp-3">
               {project.summary}
             </p>
 
@@ -306,7 +308,7 @@ const EnterpriseTwoColumnCard = memo(function EnterpriseTwoColumnCard({
             <div className="flex items-center gap-2 text-sm font-medium" style={{ color: colors.text }}>
               <TrendingUp className="w-4 h-4" />
               <span>View Case Study</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="w-4 h-4 transition-transform md:group-hover:translate-x-1" />
             </div>
           </div>
         </div>
@@ -331,7 +333,7 @@ const PersonalProjectListItem = memo(function PersonalProjectListItem({
               alt={project.imageAlt || project.title}
               fill
               sizes="(max-width: 768px) 100vw, 320px"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              className="object-cover transition-transform duration-500 md:group-hover:scale-105"
               placeholder="blur"
               blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAUH/8QAIhAAAgEDAwUBAAAAAAAAAAAAAQIDAAQRBRIhBhMiMUFR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAwT/xAAZEQACAwEAAAAAAAAAAAAAAAABAgADESH/2gAMAwEAAhEDEQA/AOx"
             />
@@ -344,7 +346,7 @@ const PersonalProjectListItem = memo(function PersonalProjectListItem({
           <div className="flex-1 p-5 md:p-6 flex flex-col justify-center">
             <div className="flex items-center gap-3 mb-3">
               <span
-                className="px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider rounded-full"
+                className="mobile-type-caption px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider rounded-full"
                 style={{ background: colors.bg, color: colors.text }}
               >
                 {project.category}
@@ -352,12 +354,12 @@ const PersonalProjectListItem = memo(function PersonalProjectListItem({
             </div>
 
             <Link href={`/projects/${project.slug}`}>
-              <h4 className="text-lg md:text-xl font-semibold text-white group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors mb-2">
+              <h4 className="mobile-type-title text-lg md:text-xl font-semibold text-white group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors mb-2">
                 {project.title}
               </h4>
             </Link>
 
-            <p className="text-sm text-[rgb(var(--color-fg-secondary))] line-clamp-2 mb-4">
+            <p className="mobile-type-body text-sm text-[rgb(var(--color-fg-secondary))] line-clamp-2 mb-4">
               {project.summary}
             </p>
 
@@ -406,7 +408,7 @@ const PersonalProjectCard = memo(function PersonalProjectCard({ project }: Proje
             alt={project.imageAlt || project.title}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-500 md:group-hover:scale-105"
             placeholder="blur"
             blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAUH/8QAIhAAAgEDAwUBAAAAAAAAAAAAAQIDAAQRBRIhBhMiMUFR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAwT/xAAZEQACAwEAAAAAAAAAAAAAAAABAgADESH/2gAMAwEAAhEDEQA/AOx"
           />
@@ -418,19 +420,19 @@ const PersonalProjectCard = memo(function PersonalProjectCard({ project }: Proje
 
         <div className="flex-1 flex flex-col">
           <span
-            className="self-start px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider rounded-full mb-3"
+            className="mobile-type-caption self-start px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider rounded-full mb-3"
             style={{ background: colors.bg, color: colors.text }}
           >
             {project.category}
           </span>
 
           <Link href={`/projects/${project.slug}`}>
-            <h4 className="text-lg font-semibold mb-2 text-white group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors">
+            <h4 className="mobile-type-title text-lg font-semibold mb-2 text-white group-hover:text-[rgb(var(--color-accent-cyan))] transition-colors">
               {project.title}
             </h4>
           </Link>
 
-          <p className="text-sm text-[rgb(var(--color-fg-secondary))] mb-4 line-clamp-2 flex-1">
+          <p className="mobile-type-body text-sm text-[rgb(var(--color-fg-secondary))] mb-4 line-clamp-2 flex-1">
             {project.summary}
           </p>
 

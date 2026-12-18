@@ -67,7 +67,7 @@ export function BlogPostDetail({ post }: BlogPostDetailProps): ReactNode {
   };
 
   return (
-    <SectionWrapper className="pt-24">
+    <SectionWrapper className="page-top-spacing pt-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -97,7 +97,7 @@ export function BlogPostDetail({ post }: BlogPostDetailProps): ReactNode {
             {post.featured && <Badge variant="accent">Featured</Badge>}
           </div>
 
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-6">
+          <h1 className="mobile-type-page text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-6">
             {post.title}
           </h1>
 
@@ -219,7 +219,7 @@ function BlogContent({ content }: { content: string }): ReactNode {
       elements.push(
         <h2
           key={keyIndex++}
-          className="text-2xl font-bold mt-8 mb-4 text-[rgb(var(--color-fg-primary))]"
+          className="mobile-type-heading text-2xl font-bold mt-8 mb-4 text-[rgb(var(--color-fg-primary))]"
         >
           {line.slice(3)}
         </h2>
@@ -228,7 +228,7 @@ function BlogContent({ content }: { content: string }): ReactNode {
       elements.push(
         <h3
           key={keyIndex++}
-          className="text-xl font-bold mt-6 mb-3 text-[rgb(var(--color-fg-primary))]"
+          className="mobile-type-title text-xl font-bold mt-6 mb-3 text-[rgb(var(--color-fg-primary))]"
         >
           {line.slice(4)}
         </h3>
@@ -237,7 +237,7 @@ function BlogContent({ content }: { content: string }): ReactNode {
       elements.push(
         <p
           key={keyIndex++}
-          className="text-[rgb(var(--color-fg-secondary))] mb-2 pl-4"
+          className="mobile-type-body text-[rgb(var(--color-fg-secondary))] mb-2 pl-4"
         >
           {formatInlineCode(line)}
         </p>
@@ -246,7 +246,7 @@ function BlogContent({ content }: { content: string }): ReactNode {
       elements.push(
         <p
           key={keyIndex++}
-          className="text-[rgb(var(--color-fg-secondary))] mb-2 pl-4 flex gap-2"
+          className="mobile-type-body text-[rgb(var(--color-fg-secondary))] mb-2 pl-4 flex gap-2"
         >
           <span className="text-[rgb(var(--color-accent-cyan))]">•</span>
           <span>{formatInlineCode(line.slice(2))}</span>
@@ -256,7 +256,7 @@ function BlogContent({ content }: { content: string }): ReactNode {
       elements.push(
         <p
           key={keyIndex++}
-          className="text-[rgb(var(--color-fg-secondary))] mb-4 leading-relaxed"
+          className="mobile-type-body text-[rgb(var(--color-fg-secondary))] mb-4 leading-relaxed"
         >
           {formatInlineCode(line)}
         </p>

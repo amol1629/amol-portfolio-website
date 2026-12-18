@@ -1,6 +1,6 @@
 export default function CertificationsLoading(): React.ReactNode {
   return (
-    <section className="container-custom section-padding pt-24 pb-20">
+    <section className="container-custom section-padding page-top-spacing pt-24 pb-20">
       {/* Heading skeleton */}
       <div className="max-w-2xl mb-12">
         <div className="h-4 w-32 bg-white/10 rounded mb-3 animate-pulse" />

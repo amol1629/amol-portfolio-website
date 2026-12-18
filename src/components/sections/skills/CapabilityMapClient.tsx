@@ -49,7 +49,7 @@ const CapabilityCard = memo(function CapabilityCard({ capability, isExpanded, on
     <LiquidGlassCard padding="md" onClick={onToggle} className="overflow-visible">
       <div className="flex items-start justify-between mb-4">
         <div
-          className="w-12 h-12 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
+          className="w-12 h-12 rounded-xl flex items-center justify-center transition-transform duration-300 md:group-hover:scale-110"
           style={{ background: colors.bg }}
         >
           <Icon icon={capability.icon} className="w-6 h-6" style={{ color: colors.text }} />
@@ -61,10 +61,10 @@ const CapabilityCard = memo(function CapabilityCard({ capability, isExpanded, on
         />
       </div>
 
-      <h3 className="text-lg font-bold mb-2 text-[rgb(var(--color-fg-primary))]">
+      <h3 className="mobile-type-title text-lg font-bold mb-2 text-[rgb(var(--color-fg-primary))]">
         {capability.title}
       </h3>
-      <p className="text-sm text-[rgb(var(--color-fg-secondary))] mb-4 line-clamp-2">
+      <p className="mobile-type-body text-sm text-[rgb(var(--color-fg-secondary))] mb-4 line-clamp-2">
         {capability.description}
       </p>
 
@@ -88,7 +88,7 @@ const CapabilityCard = memo(function CapabilityCard({ capability, isExpanded, on
           >
             <div className="pt-6 mt-6 border-t border-white/5">
               <div className="mb-4">
-                <h4 className="text-xs uppercase tracking-wider text-[rgb(var(--color-fg-tertiary))] mb-3">
+                <h4 className="mobile-type-label text-xs uppercase tracking-wider text-[rgb(var(--color-fg-tertiary))] mb-3">
                   Technologies
                 </h4>
                 <div className="flex flex-wrap gap-3">
@@ -130,7 +130,7 @@ const CapabilityCard = memo(function CapabilityCard({ capability, isExpanded, on
               </div>
 
               <div>
-                <h4 className="text-xs uppercase tracking-wider text-[rgb(var(--color-fg-tertiary))] mb-2">
+                <h4 className="mobile-type-label text-xs uppercase tracking-wider text-[rgb(var(--color-fg-tertiary))] mb-2">
                   See it in action
                 </h4>
                 <div className="space-y-2">
@@ -145,7 +145,7 @@ const CapabilityCard = memo(function CapabilityCard({ capability, isExpanded, on
                         {project.name}
                       </span>
                       <ArrowUpRight
-                        className="w-4 h-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                        className="w-4 h-4 transition-transform md:group-hover/link:translate-x-0.5 md:group-hover/link:-translate-y-0.5"
                         style={{ color: colors.text }}
                       />
                     </Link>

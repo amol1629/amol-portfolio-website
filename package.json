@@ -17,6 +17,9 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@fortawesome/react-fontawesome": "^3.5.0",
     "@iconify/react": "^6.0.2",
     "clsx": "^2.1.1",
     "framer-motion": "^12.42.2",
@@ -25,6 +28,7 @@
     "next": "16.2.10",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "react-zoom-pan-pinch": "^4.2.0",
     "tailwind-merge": "^3.6.0",
     "web-vitals": "^5.3.0"
   },

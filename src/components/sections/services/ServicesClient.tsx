@@ -34,13 +34,13 @@ function ServicesClientComponent({ services }: ServicesClientProps): ReactNode {
       >
         <LiquidGlassCard className="h-full">
           <div
-            className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110"
+            className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 md:group-hover:scale-110"
             style={{ background: colors.bg }}
           >
             <Icon className="w-6 h-6" style={{ color: colors.text }} aria-hidden="true" />
           </div>
-          <h3 className="text-lg font-semibold mb-2">{service.title}</h3>
-          <p className="text-sm text-[rgb(var(--color-fg-secondary))] mb-4">
+          <h3 className="mobile-type-title text-lg font-semibold mb-2">{service.title}</h3>
+          <p className="mobile-type-body text-sm text-[rgb(var(--color-fg-secondary))] mb-4">
             {service.description}
           </p>
           {service.outcomes.length > 0 && (
@@ -48,7 +48,7 @@ function ServicesClientComponent({ services }: ServicesClientProps): ReactNode {
               {service.outcomes.map((outcome) => (
                 <li
                   key={outcome}
-                  className="text-sm text-[rgb(var(--color-fg-secondary))] flex items-center gap-2"
+                  className="mobile-type-body text-sm text-[rgb(var(--color-fg-secondary))] flex items-center gap-2"
                 >
                   <span
                     className="w-1.5 h-1.5 rounded-full shrink-0"

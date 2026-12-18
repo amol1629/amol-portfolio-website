@@ -25,7 +25,7 @@ const sizeClasses = {
   lg: "px-8 py-3 text-base",
 };
 
-const variantClasses = {
+export const buttonVariantClasses = {
   primary:
     "bg-[linear-gradient(135deg,rgba(6,182,212,0.15),rgba(139,92,246,0.15))] text-white border border-white/15 hover:border-white/25 hover:bg-[linear-gradient(135deg,rgba(6,182,212,0.25),rgba(139,92,246,0.25))]",
   secondary:
@@ -36,8 +36,8 @@ const variantClasses = {
     "bg-[linear-gradient(135deg,rgba(6,182,212,0.15),rgba(139,92,246,0.15))] text-white border border-white/15 hover:border-white/25 hover:bg-[linear-gradient(135deg,rgba(6,182,212,0.25),rgba(139,92,246,0.25))]",
 };
 
-const baseClasses =
-  "inline-flex items-center justify-center font-medium rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent disabled:opacity-50 disabled:pointer-events-none backdrop-blur-sm";
+export const buttonBaseClasses =
+  "mobile-type-label inline-flex items-center justify-center font-medium rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent disabled:opacity-50 disabled:pointer-events-none backdrop-blur-sm";
 
 export function Button({
   variant = "primary",
@@ -54,9 +54,9 @@ export function Button({
   "aria-label": ariaLabel,
 }: ButtonProps): ReactNode {
   const classes = cn(
-    baseClasses,
+    buttonBaseClasses,
     sizeClasses[size],
-    variantClasses[variant],
+    buttonVariantClasses[variant],
     className
   );
 

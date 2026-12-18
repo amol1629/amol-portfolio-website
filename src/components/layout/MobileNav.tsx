@@ -14,7 +14,6 @@ import {
   Home,
   UserRound,
   Handshake,
-  Braces,
   FolderKanban,
   BriefcaseBusiness,
   BadgeCheck,
@@ -22,7 +21,13 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Icon } from "@iconify/react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faBrain } from "@fortawesome/free-solid-svg-icons";
+import { config } from "@fortawesome/fontawesome-svg-core";
+import "@fortawesome/fontawesome-svg-core/styles.css";
 import type { ReactNode } from "react";
+
+config.autoAddCss = false;
 
 const socialIconMap: Record<string, string> = {
   github: "mdi:github",
@@ -34,7 +39,6 @@ const navIcons: Record<string, typeof Home> = {
   Home,
   About: UserRound,
   Services: Handshake,
-  Skills: Braces,
   Projects: FolderKanban,
   Experience: BriefcaseBusiness,
   Certifications: BadgeCheck,
@@ -201,12 +205,12 @@ function MobileNavOverlay({ onClose }: MobileNavOverlayProps): ReactNode {
             </div>
             <div>
               <h2
-                className="text-2xl font-normal bg-gradient-to-r from-cyan-300 via-purple-300 to-pink-300 bg-clip-text text-transparent"
+                className="mobile-type-heading text-2xl font-normal bg-gradient-to-r from-cyan-300 via-purple-300 to-pink-300 bg-clip-text text-transparent"
                 style={{ fontFamily: "var(--font-signature), cursive" }}
               >
                 {siteConfig.name}
               </h2>
-              <p className="text-xs text-white/50 mt-0.5">  Senior Frontend Engineer & UI Architect
+              <p className="mobile-type-caption text-xs text-white/50 mt-0.5">  Senior Frontend Engineer & UI Architect
 </p>
             </div>
           </div>
@@ -231,7 +235,7 @@ function MobileNavOverlay({ onClose }: MobileNavOverlayProps): ReactNode {
                     href={finalHref}
                     onClick={onClose}
                     className={cn(
-                      "group flex items-center gap-3 px-4 py-2 rounded-xl border transition-all duration-200",
+                      "mobile-type-body group flex items-center gap-3 px-4 py-2 rounded-xl border transition-all duration-200",
                       isActive
                         ? "text-white border-cyan-500/30"
                         : "text-white/80 hover:text-white border-transparent hover:border-white/10"
@@ -245,7 +249,11 @@ function MobileNavOverlay({ onClose }: MobileNavOverlayProps): ReactNode {
                       "w-8 h-8 rounded-lg flex items-center justify-center transition-colors",
                       isActive ? "bg-cyan-500/20" : "bg-white/5 group-hover:bg-cyan-500/20"
                     )}>
-                      <IconComponent className="w-4 h-4 text-cyan-400" />
+                      {link.label === "Skills" ? (
+                        <FontAwesomeIcon icon={faBrain} className="w-4 h-4 text-cyan-400" aria-hidden="true" />
+                      ) : (
+                        <IconComponent className="w-4 h-4 text-cyan-400" />
+                      )}
                     </span>
                     <span className="font-medium">{link.label}</span>
                   </Link>
@@ -291,7 +299,7 @@ function MobileNavOverlay({ onClose }: MobileNavOverlayProps): ReactNode {
           </div>
 
           {/* Mini Footer */}
-          <p className="text-center text-[10px] text-white/30">
+          <p className="mobile-type-caption text-center text-[10px] text-white/30">
             © {new Date().getFullYear()} {siteConfig.name}
           </p>
         </div>
